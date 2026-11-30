@@ -2776,5 +2776,18 @@
       "cost_usd": 0.015,
       "posted_at": "2026-11-30T15:17:18Z"
     }
+  },
+  "launchorbit-blog-free-vs-paid-product-launch": {
+    "x": {
+      "id": "2127482130926289114",
+      "url": "https://x.com/i/web/status/2127482130926289114",
+      "cost_usd": 0.2,
+      "posted_at": "2026-11-30T19:17:21Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n3kh3r75ma26",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n3kh3r75ma26",
+      "posted_at": "2026-11-30T19:17:41Z"
+    }
   }
 }
