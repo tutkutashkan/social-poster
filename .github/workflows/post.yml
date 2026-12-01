@@ -18,7 +18,7 @@ on:
         type: string
         default: ""
       platforms:
-        description: "Comma-separated platforms"
+        description: "Not used: each post says which platforms it goes to"
         type: string
         default: "x,bluesky,linkedin"
 
@@ -40,10 +40,9 @@ jobs:
           python-version: "3.12"
 
       - name: Post
-        run: python poster.py run --platforms "$PLATFORMS" --lane auto ${HOUR:+--hour "$HOUR"} ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: python poster.py run --lane auto ${HOUR:+--hour "$HOUR"} ${{ inputs.dry_run && '--dry-run' || '' }}
         env:
           HOUR: ${{ inputs.hour }}
-          PLATFORMS: ${{ inputs.platforms || 'x,bluesky,linkedin' }}
           X_MIN_GAP_MINUTES: "30"
           POSTER_TIMEZONE: Asia/Famagusta
           X_API_KEY: ${{ secrets.X_API_KEY }}

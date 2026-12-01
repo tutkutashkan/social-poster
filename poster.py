@@ -349,23 +349,24 @@ def fetch_image(url):
 # ---------------------------------------------------------------- hourly schedule
 
 # What each run posts, by the UTC hour it starts in (cron-job.org starts one run at
-# each of these hours). A run tries its kinds in order and posts the first one that
-# has something left. A blog name posts that blog's oldest unposted article, so a
-# backlog catches up and then new articles go out as they're published. "connect"
-# and "reach" post the next queue.toml post with that `kind`.
+# each of these hours). Each entry in a slot posts one item: it tries its kinds in
+# order and posts the first one that has something left. A blog name posts that
+# blog's oldest unposted article (to Bluesky, not X: link posts get almost no reach
+# on X and cost $0.20), so a backlog catches up and then new articles go out as
+# they're published. "connect" and "reach" post the next queue.toml post with that
+# `kind`. #connect posts sit in US hours, where they do best.
 SLOTS = {
-    8: ["launchorbit", "reach"],
-    9: ["reach"],
-    11: ["connect"],
-    12: ["tryseo", "reach"],
-    15: ["reach"],
-    19: ["launchorbit", "reach"],
-    21: ["connect"],
-    22: ["reach"],
+    8: [["launchorbit"]],
+    11: [["reach"]],
+    12: [["connect"], ["tryseo"]],
+    15: [["connect"]],
+    19: [["connect"], ["launchorbit"]],
+    21: [["connect"]],
+    22: [["connect"]],
 }
 BLOGS = {"launchorbit": ("LaunchOrbit", "https://launchorbit.co"),
          "tryseo": ("TrySEO", "https://tryseo.org")}
-ARTICLE_PLATFORMS = ["x", "bluesky", "linkedin"]
+ARTICLE_PLATFORMS = ["bluesky", "linkedin"]
 
 
 @functools.lru_cache(maxsize=None)
@@ -412,12 +413,12 @@ def article_post(blog, url, posts_by_id):
 
 
 def next_article(blog, posts, state):
-    """The oldest article not yet posted to X, or None when the blog is caught up."""
+    """The oldest article not yet posted, or None when the blog is caught up."""
     posts_by_id = {p["id"]: p for p in posts}
     waiting = []
     for order, url in enumerate(blog_urls(blog)):
         post_id = article_id(blog, url)
-        if "x" in state.get(post_id, {}) or posts_by_id.get(post_id, {}).get("draft"):
+        if ARTICLE_PLATFORMS[0] in state.get(post_id, {}) or posts_by_id.get(post_id, {}).get("draft"):
             continue
         waiting.append((fetch_article(url)[0], order, url))
     if not waiting:
@@ -726,20 +727,21 @@ def cmd_check(args):
                 and find_links(x_body) and not post.get("x_include_link")):
             log(f"  note: the X text contains a link, so it costs ${X_COST_WITH_LINK:.2f} instead of ${X_COST_PLAIN:.3f}")
 
-    log("\nSchedule (UTC): " + ", ".join(f"{h:02d}:xx {'/'.join(k)}" for h, k in SLOTS.items()))
+    log("\nSchedule (UTC): " + ", ".join(f"{h:02d}:xx " + " + ".join("/".join(k) for k in jobs)
+                                       for h, jobs in SLOTS.items()))
     log("Next up:")
     for kind in ["launchorbit", "tryseo", "connect", "reach"]:
         if kind in BLOGS:
             try:
-                left = sum(1 for url in blog_urls(kind) if "x" not in state.get(article_id(kind, url), {}))
+                left = sum(1 for url in blog_urls(kind)
+                           if ARTICLE_PLATFORMS[0] not in state.get(article_id(kind, url), {}))
                 post = next_article(kind, posts, state)
             except Exception as e:
                 log(f"  {kind:<12} could not load the blog: {e}")
                 continue
             log(f"  {kind:<12} {post['id'] if post else 'caught up'}  ({left} articles not posted yet)")
             if post and not args.quiet:
-                for platform in ("x", "bluesky"):
-                    show(post, platform)
+                show(post, ARTICLE_PLATFORMS[0])
         else:
             post = next_post(posts, state, "x", today, kind=kind)
             left = sum(1 for p in posts if p.get("kind") == kind and is_due(p, today) and "x" not in state.get(p["id"], {}))
@@ -768,37 +770,38 @@ def publish(post, platform, state, dry_run):
 
 
 def run_slot(args):
-    """--lane auto: post what SLOTS says for this hour, to every platform the post is for."""
+    """--lane auto: post what SLOTS says for this hour, to every platform each post is for."""
     posts, state, today = load_queue(), load_state(), local_today()
     hour = args.hour if args.hour is not None else dt.datetime.now(dt.timezone.utc).hour
-    kinds = SLOTS.get(hour, ["reach"])
     min_gap = int(os.environ.get("X_MIN_GAP_MINUTES", "0"))
-    since = minutes_since_last_post(state, "x")
-    if min_gap and since is not None and since < min_gap and not args.dry_run:
-        log(f"x: last post was {since:.0f} min ago (minimum gap {min_gap}), skipping this run")
-        return 0
-    for kind in kinds:
-        try:
-            post = scheduled_post(kind, posts, state, today)
-        except Exception as e:
-            warn(f"{kind}: could not load articles: {e}")
-            continue
-        if post:
-            break
-    else:
-        log(f"{hour:02d}:00 UTC slot ({', '.join(kinds)}): nothing left to post")
-        return 0
-    log(f"{hour:02d}:00 UTC slot: {kind} -> {post['id']}")
     failures = 0
-    for platform in post.get("platforms", PLATFORMS):
-        if args.platforms and platform not in args.platforms:
+    for kinds in SLOTS.get(hour, []):
+        for kind in kinds:
+            try:
+                post = scheduled_post(kind, posts, state, today)
+            except Exception as e:
+                warn(f"{kind}: could not load articles: {e}")
+                continue
+            if post:
+                break
+        else:
+            log(f"{hour:02d}:00 UTC slot ({', '.join(kinds)}): nothing left to post")
             continue
-        if platform in state.get(post["id"], {}):
-            continue
-        if not configured(platform) and not args.dry_run:
-            log(f"{platform}: no credentials, skipping")
-            continue
-        failures += publish(post, platform, state, args.dry_run)
+        log(f"{hour:02d}:00 UTC slot: {kind} -> {post['id']}")
+        for platform in post.get("platforms", PLATFORMS):
+            if args.platforms and platform not in args.platforms:
+                continue
+            if platform in state.get(post["id"], {}):
+                continue
+            if not configured(platform) and not args.dry_run:
+                log(f"{platform}: no credentials, skipping")
+                continue
+            # keeps a run that fires twice from double posting
+            since = minutes_since_last_post(state, platform)
+            if platform == "x" and min_gap and since is not None and since < min_gap and not args.dry_run:
+                log(f"x: last post was {since:.0f} min ago (minimum gap {min_gap}), skipping")
+                continue
+            failures += publish(post, platform, state, args.dry_run)
     return 1 if failures else 0
 
 
