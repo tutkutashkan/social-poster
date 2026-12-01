@@ -2265,6 +2265,11 @@
       "url": "https://x.com/i/web/status/2124847256108970152",
       "cost_usd": 0.2,
       "posted_at": "2026-11-23T12:47:18Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n3mbqpnxld2r",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n3mbqpnxld2r",
+      "posted_at": "2026-12-01T12:47:21Z"
     }
   },
   "reach-03": {
@@ -2817,6 +2822,14 @@
       "url": "https://x.com/i/web/status/2127701067244978386",
       "cost_usd": 0.015,
       "posted_at": "2026-12-01T09:47:19Z"
+    }
+  },
+  "connect-15": {
+    "x": {
+      "id": "2127746351806943716",
+      "url": "https://x.com/i/web/status/2127746351806943716",
+      "cost_usd": 0.015,
+      "posted_at": "2026-12-01T12:47:16Z"
     }
   }
 }
