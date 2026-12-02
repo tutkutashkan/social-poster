@@ -2877,5 +2877,13 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n3od5eq2lb2k",
       "posted_at": "2026-12-02T08:17:39Z"
     }
+  },
+  "reach-28": {
+    "x": {
+      "id": "2128086098949620152",
+      "url": "https://x.com/i/web/status/2128086098949620152",
+      "cost_usd": 0.015,
+      "posted_at": "2026-12-02T11:17:18Z"
+    }
   }
 }
