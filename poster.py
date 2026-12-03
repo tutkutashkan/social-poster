@@ -369,11 +369,18 @@ SLOTS = {
 BLOGS = {"launchorbit": ("LaunchOrbit", "https://launchorbit.co"),
          "tryseo": ("TrySEO", "https://tryseo.org")}
 ARTICLE_PLATFORMS = ["x", "bluesky", "linkedin"]
+# Articles go to X as native X Articles. Off until the first test draft has been checked;
+# while off, articles post to the other platforms only and X catches up once it's on.
+X_ARTICLES = False
+
+
+def article_platforms():
+    return [p for p in ARTICLE_PLATFORMS if configured(p) and (p != "x" or X_ARTICLES)]
 
 
 def article_done(post_id, state):
     """Posted to every article platform that has credentials."""
-    return all(p in state.get(post_id, {}) for p in ARTICLE_PLATFORMS if configured(p))
+    return all(p in state.get(post_id, {}) for p in article_platforms())
 
 
 @functools.lru_cache(maxsize=None)
@@ -407,7 +414,10 @@ def article_post(blog, url, posts_by_id):
     """A post for a blog article: the hand-written one in queue.toml with id
     "<blog>-blog-<slug>" if there is one, otherwise the article's title and description."""
     post_id = article_id(blog, url)
-    base = {"id": post_id, "platforms": ARTICLE_PLATFORMS, "link": url, "x_include_link": True}
+    # On X the whole article goes out as a native X Article; elsewhere it's a post with a link card.
+    base = {"id": post_id, "platforms": [p for p in ARTICLE_PLATFORMS if p != "x" or X_ARTICLES],
+            "link": url, "x_include_link": False,
+            "x_article": True, "blog_name": BLOGS[blog][0]}
     if post_id in posts_by_id:
         return {**posts_by_id[post_id], **base}
     _, title, description = fetch_article(url)
@@ -483,7 +493,175 @@ def x_upload_image(post):
     return media_id
 
 
+class ArticleParser(html.parser.HTMLParser):
+    """Turns a blog article's <article> HTML into X Article blocks (Draft.js content state):
+    h2/h3 headings, paragraphs with bold, italic and links, lists, quotes, and tables
+    as markdown. The page's own title, date line and "Last updated" note are dropped."""
+
+    BLOCK_TAGS = {"p": "unstyled", "h2": "header-one", "h3": "header-two", "h4": "header-two",
+                  "blockquote": "blockquote"}
+
+    def __init__(self, base_url):
+        super().__init__(convert_charrefs=True)
+        self.base_url = base_url
+        self.blocks, self.entities = [], []
+        self.depth = 0          # inside <article>
+        self.block = None       # [type, text, styles, links] being built
+        self.styles, self.link = [], None
+        self.lists, self.table, self.cell = [], None, None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "article":
+            self.depth += 1
+        if not self.depth:
+            return
+        if self.table is not None:
+            if tag == "tr":
+                self.table.append([])
+            elif tag in ("td", "th"):
+                self.cell = ""
+            return
+        if tag == "table":
+            self.table = []
+        elif tag in ("ul", "ol"):
+            self.lists.append(tag)
+        elif tag == "li":
+            kind = "ordered-list-item" if self.lists and self.lists[-1] == "ol" else "unordered-list-item"
+            self.start_block(kind)
+        elif tag in self.BLOCK_TAGS and self.block is None:
+            self.start_block(self.BLOCK_TAGS[tag])
+        elif tag in ("strong", "b"):
+            self.styles.append(("bold", self.position()))
+        elif tag in ("em", "i"):
+            self.styles.append(("italic", self.position()))
+        elif tag == "a" and attrs.get("href") and self.block is not None:
+            self.link = (urllib.parse.urljoin(self.base_url, attrs["href"]), self.position())
+        elif tag == "br" and self.block is not None:
+            self.block[1] += "\n"
+
+    def handle_endtag(self, tag):
+        if not self.depth:
+            return
+        if tag == "article":
+            self.depth -= 1
+            return
+        if self.table is not None:
+            if tag in ("td", "th") and self.cell is not None and self.table:
+                self.table[-1].append(" ".join(self.cell.split()).replace("|", "/"))
+                self.cell = None
+            elif tag == "table":
+                self.add_table(self.table)
+                self.table = None
+            return
+        if tag in ("ul", "ol") and self.lists:
+            self.lists.pop()
+        elif tag == "li" or (tag in self.BLOCK_TAGS and self.block is not None
+                             and not (tag == "p" and self.block[0].endswith("list-item"))):
+            self.end_block()
+        elif tag in ("strong", "b", "em", "i") and self.styles and self.block is not None:
+            style, start = self.styles.pop()
+            if self.position() > start:
+                self.block[2].append({"offset": start, "length": self.position() - start, "style": style})
+        elif tag == "a" and self.link and self.block is not None:
+            url, start = self.link
+            self.link = None
+            if self.position() > start:
+                key = len(self.entities)
+                self.entities.append({"key": str(key), "value": {
+                    "type": "link", "mutability": "mutable", "data": {"url": url}}})
+                self.block[3].append({"key": key, "offset": start, "length": self.position() - start})
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell += data
+        elif self.block is not None:
+            # collapse HTML whitespace, but keep the space between inline elements
+            text = re.sub(r"\s+", " ", data)
+            if not self.block[1] or self.block[1].endswith((" ", "\n")):
+                text = text.lstrip()
+            self.block[1] += text
+
+    def position(self):
+        return len(self.block[1].encode("utf-16-le")) // 2 if self.block else 0
+
+    def start_block(self, kind):
+        if self.block is not None:
+            self.end_block()
+        self.block = [kind, "", [], []]
+        self.styles, self.link = [], None
+
+    def end_block(self):
+        kind, text, styles, links = self.block
+        self.block = None
+        stripped = text.rstrip()
+        if not stripped or stripped.startswith("Last updated:"):
+            return
+        block = {"type": kind, "text": stripped}
+        if styles:
+            block["inline_style_ranges"] = styles
+        if links:
+            block["entity_ranges"] = links
+        self.blocks.append(block)
+
+    def add_table(self, rows):
+        rows = [r for r in rows if r]
+        if not rows:
+            return
+        width = max(len(r) for r in rows)
+        rows = [r + [""] * (width - len(r)) for r in rows]
+        lines = ["| " + " | ".join(rows[0]) + " |", "|" + "---|" * width]
+        lines += ["| " + " | ".join(r) + " |" for r in rows[1:]]
+        key = len(self.entities)
+        self.entities.append({"key": str(key), "value": {
+            "type": "markdown", "mutability": "immutable", "data": {"markdown": "\n".join(lines)}}})
+        self.blocks.append({"type": "atomic", "text": " ", "entity_ranges": [{"key": key, "offset": 0, "length": 1}]})
+
+
+@functools.lru_cache(maxsize=None)
+def x_article_content(url, blog_name):
+    """(title, content_state, cover image url) for a blog article."""
+    _, body = http("GET", url, headers={"Accept": "text/html"}, timeout=20)
+    page = body.decode("utf-8", errors="replace")
+    _, title, description = fetch_article(url)
+    parser = ArticleParser(url)
+    parser.feed(page)
+    blocks = parser.blocks
+    # LaunchOrbit repeats the meta description as a lead paragraph under the title
+    if blocks and blocks[0]["text"] == description:
+        blocks = blocks[1:]
+    source = f"Originally published on the {blog_name} blog."
+    key = len(parser.entities)
+    parser.entities.append({"key": str(key), "value": {"type": "link", "mutability": "mutable", "data": {"url": url}}})
+    blocks.append({"type": "unstyled", "text": source, "inline_style_ranges": [{"offset": 0, "length": len(source), "style": "italic"}],
+                   "entity_ranges": [{"key": key, "offset": source.index(blog_name), "length": len(blog_name) + 5}]})
+    meta = MetaParser()
+    meta.feed(page)
+    image = meta.meta.get("og:image")
+    return title, {"blocks": blocks, "entities": parser.entities}, urllib.parse.urljoin(url, image) if image else None
+
+
+def post_x_article(post):
+    """Publish a blog article as a native X Article: upload the cover, create a draft, publish it."""
+    title, content, cover = x_article_content(post["link"], post["blog_name"])
+    body = {"title": title, "content_state": content}
+    if cover:
+        try:
+            content_type, image = fetch_image(cover)
+            media_id = x_request("POST", "https://api.x.com/2/media/upload", {
+                "media": base64.b64encode(image).decode(), "media_category": "tweet_image"})["data"]["id"]
+            body["cover_media"] = {"media_category": "tweet_image", "media_id": media_id}
+        except Exception as e:
+            warn(f"X article cover failed, publishing without it: {e}")
+    draft = x_request("POST", "https://api.x.com/2/articles/draft", body)["data"]
+    data = x_request("POST", f"https://api.x.com/2/articles/{draft['id']}/publish")["data"]
+    return {"id": data["post_id"], "article_id": draft["id"],
+            "url": f"https://x.com/i/web/status/{data['post_id']}", "cost_usd": None}
+
+
 def post_x(post):
+    if post.get("x_article"):
+        return post_x_article(post)
     text = x_text(post)
     payload = {"text": text}
     if post.get("image"):
@@ -694,6 +872,15 @@ VERIFIERS = {"x": verify_x, "bluesky": verify_bluesky, "linkedin": verify_linked
 # ---------------------------------------------------------------- commands
 
 def show(post, platform):
+    if platform == "x" and post.get("x_article"):
+        title, content, cover = x_article_content(post["link"], post["blog_name"])
+        blocks = content["blocks"]
+        log(f"--- x: {post['id']} (X Article: {len(blocks)} blocks, cover {'yes' if cover else 'no'})")
+        log(f"# {title}")
+        for block in blocks[:6]:
+            log(f"[{block['type']}] {block['text'][:160]}")
+        log(f"... {len(blocks) - 6} more blocks\n" if len(blocks) > 6 else "")
+        return
     text = planned_text(post, platform)
     extra = f", ${x_cost(text):.3f}" if platform == "x" else ""
     if not configured(platform):
