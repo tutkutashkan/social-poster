@@ -351,22 +351,29 @@ def fetch_image(url):
 # What each run posts, by the UTC hour it starts in (cron-job.org starts one run at
 # each of these hours). Each entry in a slot posts one item: it tries its kinds in
 # order and posts the first one that has something left. A blog name posts that
-# blog's oldest unposted article (to Bluesky, not X: link posts get almost no reach
-# on X and cost $0.20), so a backlog catches up and then new articles go out as
-# they're published. "connect" and "reach" post the next queue.toml post with that
-# `kind`. #connect posts sit in US hours, where they do best.
+# blog's oldest article that hasn't reached every platform yet (X with the link, and
+# Bluesky as a link card). Each blog has two slots so a backlog catches up; once a
+# blog is caught up its second slot falls back to a reach post. "connect" and
+# "reach" post the next queue.toml post with that `kind`. Articles take the morning
+# runs; #connect sits in US hours, where it does best.
 SLOTS = {
-    8: [["launchorbit"]],
-    11: [["reach"]],
-    12: [["connect"], ["tryseo"]],
+    8: [["launchorbit", "reach"]],
+    9: [["tryseo", "reach"]],
+    11: [["launchorbit", "reach"]],
+    12: [["tryseo", "reach"]],
     15: [["connect"]],
-    19: [["connect"], ["launchorbit"]],
+    19: [["connect"]],
     21: [["connect"]],
     22: [["connect"]],
 }
 BLOGS = {"launchorbit": ("LaunchOrbit", "https://launchorbit.co"),
          "tryseo": ("TrySEO", "https://tryseo.org")}
-ARTICLE_PLATFORMS = ["bluesky", "linkedin"]
+ARTICLE_PLATFORMS = ["x", "bluesky", "linkedin"]
+
+
+def article_done(post_id, state):
+    """Posted to every article platform that has credentials."""
+    return all(p in state.get(post_id, {}) for p in ARTICLE_PLATFORMS if configured(p))
 
 
 @functools.lru_cache(maxsize=None)
@@ -413,12 +420,12 @@ def article_post(blog, url, posts_by_id):
 
 
 def next_article(blog, posts, state):
-    """The oldest article not yet posted, or None when the blog is caught up."""
+    """The oldest article not yet on every platform, or None when the blog is caught up."""
     posts_by_id = {p["id"]: p for p in posts}
     waiting = []
     for order, url in enumerate(blog_urls(blog)):
         post_id = article_id(blog, url)
-        if ARTICLE_PLATFORMS[0] in state.get(post_id, {}) or posts_by_id.get(post_id, {}).get("draft"):
+        if article_done(post_id, state) or posts_by_id.get(post_id, {}).get("draft"):
             continue
         waiting.append((fetch_article(url)[0], order, url))
     if not waiting:
@@ -734,14 +741,16 @@ def cmd_check(args):
         if kind in BLOGS:
             try:
                 left = sum(1 for url in blog_urls(kind)
-                           if ARTICLE_PLATFORMS[0] not in state.get(article_id(kind, url), {}))
+                           if not article_done(article_id(kind, url), state))
                 post = next_article(kind, posts, state)
             except Exception as e:
                 log(f"  {kind:<12} could not load the blog: {e}")
                 continue
             log(f"  {kind:<12} {post['id'] if post else 'caught up'}  ({left} articles not posted yet)")
             if post and not args.quiet:
-                show(post, ARTICLE_PLATFORMS[0])
+                for platform in ("x", "bluesky"):
+                    if platform not in state.get(post["id"], {}):
+                        show(post, platform)
         else:
             post = next_post(posts, state, "x", today, kind=kind)
             left = sum(1 for p in posts if p.get("kind") == kind and is_due(p, today) and "x" not in state.get(p["id"], {}))
