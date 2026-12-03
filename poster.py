@@ -207,11 +207,19 @@ def minutes_since_last_post(state, platform):
 IMAGE_LIMITS = {"x": 5_000_000, "bluesky": 1_000_000, "linkedin": 8_000_000}
 
 
-def load_image(post):
-    """(content_type, bytes, (width, height) or None) for a post's image, or None."""
-    if not post.get("image"):
+def post_images(post):
+    """A post's images as [{"path", "alt"}]: `images` for several (up to 4), or `image` and `alt`."""
+    if post.get("images"):
+        return post["images"]
+    return [{"path": post["image"], "alt": post.get("alt", "")}] if post.get("image") else []
+
+
+def load_image(post, path=None):
+    """(content_type, bytes, (width, height) or None) for a post's image (or the image at path)."""
+    path = path or (post_images(post)[0]["path"] if post_images(post) else None)
+    if not path:
         return None
-    data = (ROOT / post["image"]).read_bytes()
+    data = (ROOT / path).read_bytes()
     if data[:8] == b"\x89PNG\r\n\x1a\n":
         return "image/png", data, (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big"))
     return "image/jpeg", data, None
@@ -270,14 +278,17 @@ def problems(post, platform):
     text = planned_text(post, platform)
     if not text:
         return [f"no text for {platform}"]
-    if post.get("image"):
-        path = ROOT / post["image"]
+    images = post_images(post)
+    if len(images) > 4:
+        return ["a post can hold at most 4 images"]
+    for image in images:
+        path = ROOT / image["path"]
         if not path.is_file():
-            return [f"image not found: {post['image']}"]
+            return [f"image not found: {image['path']}"]
         if path.stat().st_size > IMAGE_LIMITS[platform]:
             return [f"image is over {platform}'s {IMAGE_LIMITS[platform] // 1_000_000} MB limit"]
-        if post.get("poll"):
-            return ["X doesn't allow an image and a poll in the same post"]
+    if images and post.get("poll"):
+        return ["X doesn't allow an image and a poll in the same post"]
     poll = post.get("poll")
     if poll is not None:
         if post.get("platforms") != ["x"]:
@@ -406,10 +417,17 @@ def article_platforms(post_id, url, blog_name):
     return platforms
 
 
+@functools.lru_cache(maxsize=None)
+def slideshows():
+    from slides import load_slideshows
+    return load_slideshows()
+
+
 def done_on(post_id, platform, state):
-    """On X an article counts only once it's out as an X Article, not as an older link post."""
+    """On X an article counts only once it's out as an X Article or a slideshow, not as an
+    older link post."""
     record = state.get(post_id, {}).get(platform)
-    return bool(record) and (platform != "x" or "article_id" in record)
+    return bool(record) and (platform != "x" or "article_id" in record or record.get("format") == "slides")
 
 
 def article_done(blog, url, state):
@@ -452,6 +470,13 @@ def article_post(blog, url, posts_by_id):
     base = {"id": post_id, "platforms": article_platforms(post_id, url, BLOGS[blog][0]),
             "link": url, "x_include_link": False,
             "x_article": True, "blog": blog, "blog_name": BLOGS[blog][0]}
+    show = slideshows().get(post_id)
+    if show and "x" in base["platforms"]:
+        # posted as a 4-image slideshow (slides.toml) instead of an X Article
+        from slides import image_paths, alt_text
+        images = [{"path": path, "alt": alt_text(slide)}
+                  for path, slide in zip(image_paths(post_id, len(show["slides"])), show["slides"])]
+        return {**base, "x_article": False, "images": images, "text": show["text"].strip()}
     if post_id in posts_by_id:
         return {**posts_by_id[post_id], **base}
     _, title, description = fetch_article(url)
@@ -514,14 +539,14 @@ def x_request(method, url, json_body=None):
     return json.loads(body)
 
 
-def x_upload_image(post):
-    _, data, _ = load_image(post)
+def x_upload_image(post, image):
+    _, data, _ = load_image(post, image["path"])
     media_id = x_request("POST", "https://api.x.com/2/media/upload", {
         "media": base64.b64encode(data).decode(), "media_category": "tweet_image"})["data"]["id"]
-    if post.get("alt"):
+    if image.get("alt"):
         try:
             x_request("POST", "https://api.x.com/2/media/metadata", {
-                "id": media_id, "metadata": {"alt_text": {"text": post["alt"][:1000]}}})
+                "id": media_id, "metadata": {"alt_text": {"text": image["alt"][:1000]}}})
         except Exception as e:
             warn(f"X alt text failed, posting the image without it: {e}")
     return media_id
@@ -705,12 +730,15 @@ def post_x(post):
         return post_x_article(post)
     text = x_text(post)
     payload = {"text": text}
-    if post.get("image"):
-        payload["media"] = {"media_ids": [x_upload_image(post)]}
+    if post_images(post):
+        payload["media"] = {"media_ids": [x_upload_image(post, image) for image in post_images(post)]}
     if post.get("poll"):
         payload["poll"] = {"options": post["poll"], "duration_minutes": post.get("poll_minutes", 1440)}
     data = x_request("POST", "https://api.x.com/2/tweets", payload)["data"]
-    return {"id": data["id"], "url": f"https://x.com/i/web/status/{data['id']}", "cost_usd": x_cost(text)}
+    result = {"id": data["id"], "url": f"https://x.com/i/web/status/{data['id']}", "cost_usd": x_cost(text)}
+    if len(post_images(post)) > 1:
+        result["format"] = "slides"
+    return result
 
 
 def verify_x():
@@ -764,24 +792,27 @@ def bluesky_card(host, auth, link):
 
 
 def bluesky_image(host, auth, post):
-    content_type, data, size = load_image(post)
-    _, body = http("POST", f"{host}/xrpc/com.atproto.repo.uploadBlob",
-                   headers={**auth, "Content-Type": content_type}, data=data)
-    image = {"alt": post.get("alt", ""), "image": json.loads(body)["blob"]}
-    if size:
-        image["aspectRatio"] = {"width": size[0], "height": size[1]}
-    return {"$type": "app.bsky.embed.images", "images": [image]}
+    images = []
+    for item in post_images(post):
+        content_type, data, size = load_image(post, item["path"])
+        _, body = http("POST", f"{host}/xrpc/com.atproto.repo.uploadBlob",
+                       headers={**auth, "Content-Type": content_type}, data=data)
+        image = {"alt": item.get("alt", ""), "image": json.loads(body)["blob"]}
+        if size:
+            image["aspectRatio"] = {"width": size[0], "height": size[1]}
+        images.append(image)
+    return {"$type": "app.bsky.embed.images", "images": images}
 
 
 def post_bluesky(post):
     host, auth, session = bluesky_session()
     text, link = body_text(post, "bluesky"), post.get("link")
     # A Bluesky post holds one embed: an image wins over a link card, and the link goes in the text.
-    if post.get("image"):
+    if post_images(post):
         embed = bluesky_image(host, auth, post)
     else:
         embed = bluesky_card(host, auth, link) if link else None
-    if link and (post.get("image") or not embed):
+    if link and (post_images(post) or not embed):
         text = with_link(text, link)
     record = {"$type": "app.bsky.feed.post", "text": text, "createdAt": now_utc(),
               "langs": [post.get("lang", "en")]}
@@ -853,10 +884,10 @@ def linkedin_article(token, author, link):
 def post_linkedin(post):
     token, author = env("LINKEDIN_ACCESS_TOKEN"), env("LINKEDIN_AUTHOR_URN")
     text, link = body_text(post, "linkedin"), post.get("link")
-    if post.get("image"):
+    if post_images(post):
         content_type, data, _ = load_image(post)
         urn = linkedin_upload_image(token, author, image=(content_type, data))
-        content = {"media": {"id": urn, "altText": post.get("alt", "")[:4000]}}
+        content = {"media": {"id": urn, "altText": post_images(post)[0].get("alt", "")[:4000]}}
     else:
         content = linkedin_article(token, author, link) if link else None
 
@@ -876,7 +907,7 @@ def post_linkedin(post):
                           headers=linkedin_headers(token), json_body=payload)
         return headers.get("x-restli-id")
 
-    if post.get("image"):
+    if post_images(post):
         urn = send(with_link(text, link), content)
     elif content:
         try:
@@ -937,8 +968,8 @@ def show(post, platform):
         log(f"[link card: {post['link']}]")
     else:
         log(text)
-    if post.get("image"):
-        log(f"[image: {post['image']}]")
+    for image in post_images(post):
+        log(f"[image: {image['path']}]")
     if platform == "x" and post.get("poll"):
         log("[poll: " + " | ".join(post["poll"]) + f", {post.get('poll_minutes', 1440) // 60} h]")
     log("")

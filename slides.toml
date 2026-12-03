@@ -1,0 +1,333 @@
+# Blog articles posted on X (and Bluesky) as a 4-image slideshow instead of an X Article.
+# Each table is keyed by the article's post id ("<blog>-blog-<slug>"). `text` is the post
+# itself; each [[<id>.slides]] is one image. Render the images with:
+#
+#   python3 slides.py            render slideshows that don't have images yet
+#   python3 slides.py --all      re-render every slideshow
+#
+# Slide fields: title, and optionally eyebrow, subtitle (cover), items (bullets),
+# numbered = true with start = N (numbered items), and note (a line under the list).
+# The first slide is the cover. X shows at most 4 images per post.
+
+# ---------------------------------------------------------------- LaunchOrbit
+
+["launchorbit-blog-product-launch-checklist"]
+text = """
+A launch checklist you can actually finish: before, during and after launch day.
+
+What's the step people always skip?
+"""
+
+[["launchorbit-blog-product-launch-checklist".slides]]
+eyebrow = "Launch guide"
+title = "The product launch checklist"
+subtitle = "Before, during and after launch day, without a marketing team."
+
+[["launchorbit-blog-product-launch-checklist".slides]]
+title = "Before launch day"
+items = [
+  "Walk your whole signup path in a private window, and on a phone",
+  "Write one sentence: who it's for and what it solves",
+  "Prepare 3 to 5 real screenshots and a short demo",
+  "List 20 to 50 people to tell personally",
+]
+
+[["launchorbit-blog-product-launch-checklist".slides]]
+title = "On launch day"
+items = [
+  "Click every link from a logged-out browser",
+  "Message your personal list first, one by one",
+  "Answer every comment, fast",
+  "Fix only what's broken. Save the rest for next week",
+]
+
+[["launchorbit-blog-product-launch-checklist".slides]]
+title = "After launch"
+items = [
+  "Days 1 to 3: ask each new signup one question",
+  "Day 7: count how many signups took a first real action",
+  "Day 14: write down what you'd repeat and what you'd skip",
+]
+note = "Most of the lasting results come from the 30 days after."
+
+["launchorbit-blog-build-a-waitlist-before-launch"]
+text = """
+No audience yet? You can still build a waitlist that shows up on launch day.
+
+How many people are on your waitlist right now?
+"""
+
+[["launchorbit-blog-build-a-waitlist-before-launch".slides]]
+eyebrow = "Launch guide"
+title = "Build a waitlist with no audience"
+subtitle = "30 people who open your email beat 3,000 who forgot they signed up."
+
+[["launchorbit-blog-build-a-waitlist-before-launch".slides]]
+title = "What the page needs"
+numbered = true
+items = [
+  "A headline that names the outcome",
+  "One line on who it's for",
+  "One visual, even a rough one",
+  "A real reason to sign up now",
+  "Just an email field",
+]
+
+[["launchorbit-blog-build-a-waitlist-before-launch".slides]]
+title = "Where the first 50 people come from"
+items = [
+  "Go where people already talk about the problem",
+  "Message them one at a time",
+  "Ask for feedback on a sketch, not for a signup",
+  "People who give feedback join the list anyway",
+]
+
+[["launchorbit-blog-build-a-waitlist-before-launch".slides]]
+title = "A 4-week plan"
+items = [
+  "Week 1: publish the page and talk to 15 to 20 people",
+  "Week 2: be useful in 2 or 3 communities",
+  "Week 3: email the list a short progress update",
+  "Week 4: announce the launch date",
+]
+
+["launchorbit-blog-after-product-launch-what-to-do"]
+text = """
+Launch day is over. Now what? A plan for the 7 days after.
+
+What do you usually do the day after a launch?
+"""
+
+[["launchorbit-blog-after-product-launch-what-to-do".slides]]
+eyebrow = "Launch guide"
+title = "What to do the week after launch"
+subtitle = "Attention fades in days. Here's how to use it."
+
+[["launchorbit-blog-after-product-launch-what-to-do".slides]]
+title = "The first 24 hours"
+items = [
+  "Reply to every comment, including the critical ones",
+  "Test signup on a phone and in a fresh browser",
+  "Screenshot your numbers while they're fresh",
+  "Say in public what you're fixing",
+]
+
+[["launchorbit-blog-after-product-launch-what-to-do".slides]]
+title = "Days 2 to 4"
+items = [
+  "Message people who signed up but got stuck",
+  "Ask one question: \"Did something get in the way?\"",
+  "Act only on feedback you hear more than once",
+]
+
+[["launchorbit-blog-after-product-launch-what-to-do".slides]]
+title = "Days 5 to 7"
+items = [
+  "Ship 2 or 3 fixes, not 20",
+  "Tell everyone who gave feedback what changed",
+  "Update your screenshots and wording",
+  "Write a short retrospective",
+]
+
+["launchorbit-blog-how-to-get-first-100-users-saas"]
+text = """
+Your first 100 users won't come from a funnel. Here's where they come from.
+
+Where did your first users come from?
+"""
+
+[["launchorbit-blog-how-to-get-first-100-users-saas".slides]]
+eyebrow = "Growth guide"
+title = "How to get your first 100 users"
+subtitle = "The channels that work when nobody knows you yet."
+
+[["launchorbit-blog-how-to-get-first-100-users-saas".slides]]
+title = "Count the right thing"
+items = [
+  "Decide exactly who qualifies as a user",
+  "Pick the first action that shows real value",
+  "Count only people who reach it, not signups",
+  "Track where each user came from",
+]
+
+[["launchorbit-blog-how-to-get-first-100-users-saas".slides]]
+title = "Where to spend your time"
+items = [
+  "About half on direct outreach",
+  "A quarter in 2 or 3 communities",
+  "The rest on one launch and early SEO",
+]
+note = "A rule of thumb. Let your own numbers adjust it."
+
+[["launchorbit-blog-how-to-get-first-100-users-saas".slides]]
+title = "The outreach message"
+numbered = true
+items = [
+  "One line showing you know their situation",
+  "One line on what you built",
+  "A small offer, like a free account",
+  "A question that's easy to answer",
+]
+note = "Send 10 to 20 a day, written by hand."
+
+["launchorbit-blog-product-tagline-examples"]
+text = """
+Most taglines are clever. The ones that work are clear. How to write one people get in 5 seconds.
+
+Drop your tagline below 👇
+"""
+
+[["launchorbit-blog-product-tagline-examples".slides]]
+eyebrow = "Launch guide"
+title = "Write a tagline people get in 5 seconds"
+subtitle = "On a launch page, clear beats clever."
+
+[["launchorbit-blog-product-tagline-examples".slides]]
+title = "Start with the plain version"
+items = [
+  "[Product] is a [category] that helps [who] [do what]",
+  "Then cut it down to one line",
+  "Example: \"An invoicing tool that helps freelance designers get paid on time\"",
+]
+
+[["launchorbit-blog-product-tagline-examples".slides]]
+title = "Cut these words"
+items = [
+  "Powerful",
+  "All-in-one",
+  "Seamless",
+  "Next-generation",
+]
+note = "They fit every product, so they tell the reader nothing."
+
+[["launchorbit-blog-product-tagline-examples".slides]]
+title = "The 5-second test"
+numbered = true
+items = [
+  "Show only the tagline to 3 to 5 people outside your field",
+  "Hide it after 5 seconds",
+  "Ask: what does it do, and who is it for?",
+  "If the answers scatter, rewrite it",
+]
+
+# ---------------------------------------------------------------- TrySEO
+
+["tryseo-blog-aeo-optimization-steps"]
+text = """
+Want ChatGPT and other AI assistants to quote your site? 10 steps.
+
+Have you checked what AI assistants say about your business?
+"""
+
+[["tryseo-blog-aeo-optimization-steps".slides]]
+eyebrow = "AI search"
+title = "10 steps to get quoted by AI assistants"
+subtitle = "How to make ChatGPT, Gemini and Perplexity quote your pages."
+
+[["tryseo-blog-aeo-optimization-steps".slides]]
+title = "Let them in"
+numbered = true
+start = 1
+items = [
+  "Check robots.txt isn't blocking AI crawlers",
+  "Make sure your text is in the HTML, not loaded by scripts",
+  "Open each section with a 30 to 60 word answer",
+]
+
+[["tryseo-blog-aeo-optimization-steps".slides]]
+title = "Make it quotable"
+numbered = true
+start = 4
+items = [
+  "Write headings as the questions customers ask",
+  "Make each section make sense on its own",
+  "Add specifics: prices, times, steps",
+  "Use tables for comparisons, lists for steps",
+]
+
+[["tryseo-blog-aeo-optimization-steps".slides]]
+title = "Keep it up"
+numbered = true
+start = 8
+items = [
+  "Add schema that matches what's on the page",
+  "Review your top 5 pages every quarter",
+  "Get mentioned elsewhere, then ask the assistants every month",
+]
+
+["tryseo-blog-how-chatgpt-recommends-businesses"]
+text = """
+ChatGPT doesn't keep a list of businesses it recommends. Here's what decides who gets named.
+
+Have you asked ChatGPT about your own business?
+"""
+
+[["tryseo-blog-how-chatgpt-recommends-businesses".slides]]
+eyebrow = "AI search"
+title = "How ChatGPT decides who to recommend"
+subtitle = "Why some businesses get named and others don't."
+
+[["tryseo-blog-how-chatgpt-recommends-businesses".slides]]
+title = "There's no list"
+items = [
+  "It builds each answer on the spot",
+  "It usually names 1 to 3 businesses and stops",
+  "Ask again tomorrow and the names can change",
+]
+
+[["tryseo-blog-how-chatgpt-recommends-businesses".slides]]
+title = "What the named ones have in common"
+items = [
+  "Plenty of good reviews",
+  "Mentions on other sites",
+  "The same details on every listing",
+  "A site that answers the exact question",
+]
+
+[["tryseo-blog-how-chatgpt-recommends-businesses".slides]]
+title = "What to do this week"
+items = [
+  "Ask ChatGPT 10 questions your customers ask",
+  "Make your name, address and description match everywhere",
+  "Ask every happy customer for a review",
+  "Answer each question in the first lines of a page",
+]
+
+["tryseo-blog-aeo-vs-seo"]
+text = """
+SEO or AEO? You don't need two strategies. Here's what actually changes.
+
+Are you doing anything for AI search yet?
+"""
+
+[["tryseo-blog-aeo-vs-seo".slides]]
+eyebrow = "AI search"
+title = "AEO vs SEO: what actually changes"
+subtitle = "Less than you think."
+
+[["tryseo-blog-aeo-vs-seo".slides]]
+title = "What stays the same"
+items = [
+  "Pages Google can crawl and index",
+  "Content that answers real questions",
+  "Fast pages that work on a phone",
+  "Reviews and mentions on other sites",
+]
+
+[["tryseo-blog-aeo-vs-seo".slides]]
+title = "What's different"
+items = [
+  "The answer goes first in every section",
+  "The same facts about you everywhere",
+  "Being on roundups and forums you don't own",
+  "Not blocking AI crawlers by accident",
+]
+
+[["tryseo-blog-aeo-vs-seo".slides]]
+title = "How to measure it"
+items = [
+  "Write 10 to 20 questions customers ask",
+  "Ask several assistants every week",
+  "Note who's named and which pages are cited",
+  "Compare over weeks, not single answers",
+]
