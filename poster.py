@@ -369,18 +369,52 @@ SLOTS = {
 BLOGS = {"launchorbit": ("LaunchOrbit", "https://launchorbit.co"),
          "tryseo": ("TrySEO", "https://tryseo.org")}
 ARTICLE_PLATFORMS = ["x", "bluesky", "linkedin"]
-# Articles go to X as native X Articles. Off until the first test draft has been checked;
-# while off, articles post to the other platforms only and X catches up once it's on.
-X_ARTICLES = False
+# Articles go to X as native X Articles (set False to send them to the other platforms
+# only; X catches up once it's back on).
+X_ARTICLES = True
 
 
-def article_platforms():
-    return [p for p in ARTICLE_PLATFORMS if configured(p) and (p != "x" or X_ARTICLES)]
+# Articles mostly about LaunchOrbit or TrySEO themselves stay off X, so the X Articles
+# under your name are general topics. Listed in queue.toml under [x_articles] skip; new
+# articles that mention their own blog's product heavily are skipped automatically.
+BRAND_RE = re.compile(r"Launch ?Orbit|TrySEO|\bwe run\b|\bour (platform|board|engine)\b", re.I)
+BRAND_PER_1000_WORDS = 5.5
 
 
-def article_done(post_id, state):
-    """Posted to every article platform that has credentials."""
-    return all(p in state.get(post_id, {}) for p in article_platforms())
+@functools.lru_cache(maxsize=None)
+def x_article_skips():
+    with QUEUE_FILE.open("rb") as f:
+        return set(tomllib.load(f).get("x_articles", {}).get("skip", []))
+
+
+def general_topic(post_id, url, blog_name):
+    if post_id in x_article_skips():
+        return False
+    _, content, _ = x_article_content(url, blog_name)
+    text = " ".join(b["text"] for b in content["blocks"][:-1])
+    return len(BRAND_RE.findall(text)) * 1000 / max(len(text.split()), 1) <= BRAND_PER_1000_WORDS
+
+
+def article_platforms(post_id, url, blog_name):
+    platforms = []
+    for p in ARTICLE_PLATFORMS:
+        if not configured(p):
+            continue
+        if p == "x" and not (X_ARTICLES and general_topic(post_id, url, blog_name)):
+            continue
+        platforms.append(p)
+    return platforms
+
+
+def done_on(post_id, platform, state):
+    """On X an article counts only once it's out as an X Article, not as an older link post."""
+    record = state.get(post_id, {}).get(platform)
+    return bool(record) and (platform != "x" or "article_id" in record)
+
+
+def article_done(blog, url, state):
+    post_id = article_id(blog, url)
+    return all(done_on(post_id, p, state) for p in article_platforms(post_id, url, BLOGS[blog][0]))
 
 
 @functools.lru_cache(maxsize=None)
@@ -415,7 +449,7 @@ def article_post(blog, url, posts_by_id):
     "<blog>-blog-<slug>" if there is one, otherwise the article's title and description."""
     post_id = article_id(blog, url)
     # On X the whole article goes out as a native X Article; elsewhere it's a post with a link card.
-    base = {"id": post_id, "platforms": [p for p in ARTICLE_PLATFORMS if p != "x" or X_ARTICLES],
+    base = {"id": post_id, "platforms": article_platforms(post_id, url, BLOGS[blog][0]),
             "link": url, "x_include_link": False,
             "x_article": True, "blog": blog, "blog_name": BLOGS[blog][0]}
     if post_id in posts_by_id:
@@ -435,7 +469,7 @@ def next_article(blog, posts, state):
     waiting = []
     for order, url in enumerate(blog_urls(blog)):
         post_id = article_id(blog, url)
-        if article_done(post_id, state) or posts_by_id.get(post_id, {}).get("draft"):
+        if article_done(blog, url, state) or posts_by_id.get(post_id, {}).get("draft"):
             continue
         waiting.append((fetch_article(url)[0], order, url))
     if not waiting:
@@ -630,6 +664,7 @@ def x_article_content(url, blog_name):
     # LaunchOrbit repeats the meta description as a lead paragraph under the title
     if blocks and blocks[0]["text"] == description:
         blocks = blocks[1:]
+    blocks = [b for b in blocks if not b["text"].startswith("Publish your product on LaunchOrbit")]
     source = f"Originally published on the {blog_name} blog."
     key = len(parser.entities)
     parser.entities.append({"key": str(key), "value": {"type": "link", "mutability": "mutable", "data": {"url": url}}})
@@ -939,15 +974,15 @@ def cmd_check(args):
         if kind in BLOGS:
             try:
                 left = sum(1 for url in blog_urls(kind)
-                           if not article_done(article_id(kind, url), state))
+                           if not article_done(kind, url, state))
                 post = next_article(kind, posts, state)
             except Exception as e:
                 log(f"  {kind:<12} could not load the blog: {e}")
                 continue
             log(f"  {kind:<12} {post['id'] if post else 'caught up'}  ({left} articles not posted yet)")
             if post and not args.quiet:
-                for platform in ("x", "bluesky"):
-                    if platform not in state.get(post["id"], {}):
+                for platform in post["platforms"]:
+                    if not done_on(post["id"], platform, state):
                         show(post, platform)
         else:
             post = next_post(posts, state, "x", today, kind=kind)
@@ -970,7 +1005,10 @@ def publish(post, platform, state, dry_run):
     except Exception as e:
         warn(f"{platform}: failed to post {post['id']}: {e}")
         return 1
-    state.setdefault(post["id"], {})[platform] = {**result, "posted_at": now_utc()}
+    record = state.setdefault(post["id"], {})
+    if platform in record:
+        record[f"{platform}_earlier"] = record[platform]
+    record[platform] = {**result, "posted_at": now_utc()}
     save_state(state)  # save after every success so a later failure can't cause a double post
     log(f"{platform}: posted {post['id']} -> {result['url']}")
     return 0
@@ -998,7 +1036,7 @@ def run_slot(args):
         for platform in post.get("platforms", PLATFORMS):
             if args.platforms and platform not in args.platforms:
                 continue
-            if platform in state.get(post["id"], {}):
+            if done_on(post["id"], platform, state):
                 continue
             if not configured(platform) and not args.dry_run:
                 log(f"{platform}: no credentials, skipping")

@@ -26,6 +26,18 @@
 
 
 # Intro. Already posted on X; goes to Bluesky and LinkedIn on their first run.
+# Blog articles kept off X (they're about LaunchOrbit itself, not general topics).
+# Everything else from the LaunchOrbit and TrySEO blogs goes out on X as an X Article.
+[x_articles]
+skip = [
+  "launchorbit-blog-product-launch-sites",
+  "launchorbit-blog-best-places-to-launch-a-startup",
+  "launchorbit-blog-product-launch-platform-comparison",
+  "launchorbit-blog-free-vs-paid-product-launch",
+  "launchorbit-blog-launch-leaderboard-how-it-works",
+  "launchorbit-blog-product-launch-badge",
+]
+
 [[post]]
 id = "intro-indie-builder"
 text = """
