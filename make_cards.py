@@ -16,7 +16,6 @@ import argparse
 import tomllib
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent
 W, H = 1200, 675
@@ -27,6 +26,7 @@ FONT = "/System/Library/Fonts/SFNS.ttf"
 
 
 def font(size, weight):
+    from PIL import ImageFont
     f = ImageFont.truetype(FONT, size)
     try:
         f.set_variation_by_name(weight)
@@ -51,6 +51,7 @@ def wrap(draw, text, fnt, width):
 
 
 def render(card, footer_right, out):
+    from PIL import Image, ImageDraw
     img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img)
     # largest size whose wrapped text fits the text box
@@ -143,6 +144,7 @@ def render_tryseo(card, out):
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
                         "--force-device-scale-factor=1", "--window-size=1200,675", "--virtual-time-budget=3000",
                         f"--screenshot={out}", src.as_uri()], check=True, capture_output=True, timeout=60)
+    from PIL import Image
     Image.open(out).convert("RGB").save(out, optimize=True)
 
 

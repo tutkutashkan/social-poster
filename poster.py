@@ -417,7 +417,7 @@ def article_post(blog, url, posts_by_id):
     # On X the whole article goes out as a native X Article; elsewhere it's a post with a link card.
     base = {"id": post_id, "platforms": [p for p in ARTICLE_PLATFORMS if p != "x" or X_ARTICLES],
             "link": url, "x_include_link": False,
-            "x_article": True, "blog_name": BLOGS[blog][0]}
+            "x_article": True, "blog": blog, "blog_name": BLOGS[blog][0]}
     if post_id in posts_by_id:
         return {**posts_by_id[post_id], **base}
     _, title, description = fetch_article(url)
@@ -643,11 +643,17 @@ def x_article_content(url, blog_name):
 
 def post_x_article(post):
     """Publish a blog article as a native X Article: upload the cover, create a draft, publish it."""
-    title, content, cover = x_article_content(post["link"], post["blog_name"])
+    title, content, og_image = x_article_content(post["link"], post["blog_name"])
     body = {"title": title, "content_state": content}
-    if cover:
+    try:
+        # a cover with the article's own title, in the blog's design (covers.py)
+        from covers import render_cover
+        image = render_cover(post["blog"], title)
+    except Exception as e:
+        warn(f"X article cover could not be rendered, using the page's share image: {e}")
+        image = fetch_image(og_image)[1] if og_image else None
+    if image:
         try:
-            content_type, image = fetch_image(cover)
             media_id = x_request("POST", "https://api.x.com/2/media/upload", {
                 "media": base64.b64encode(image).decode(), "media_category": "tweet_image"})["data"]["id"]
             body["cover_media"] = {"media_category": "tweet_image", "media_id": media_id}
@@ -875,7 +881,12 @@ def show(post, platform):
     if platform == "x" and post.get("x_article"):
         title, content, cover = x_article_content(post["link"], post["blog_name"])
         blocks = content["blocks"]
-        log(f"--- x: {post['id']} (X Article: {len(blocks)} blocks, cover {'yes' if cover else 'no'})")
+        try:
+            from covers import render_cover
+            cover = f"cover {len(render_cover(post['blog'], title)) // 1024} KB"
+        except Exception as e:
+            cover = f"cover failed: {e}"
+        log(f"--- x: {post['id']} (X Article: {len(blocks)} blocks, {cover})")
         log(f"# {title}")
         for block in blocks[:6]:
             log(f"[{block['type']}] {block['text'][:160]}")
