@@ -2966,5 +2966,20 @@
       "cost_usd": 0.015,
       "posted_at": "2026-12-03T15:17:17Z"
     }
+  },
+  "connect-27": {
+    "x": {
+      "id": "2128569286004298048",
+      "url": "https://x.com/i/web/status/2128569286004298048",
+      "cost_usd": 0.015,
+      "posted_at": "2026-12-03T19:17:19Z"
+    }
+  },
+  "launchorbit-blog-fake-upvotes-product-launch": {
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n3ryidmdb52q",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n3ryidmdb52q",
+      "posted_at": "2026-12-03T19:17:35Z"
+    }
   }
 }
