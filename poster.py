@@ -479,13 +479,15 @@ def article_post(blog, url, posts_by_id):
         return {**base, "x_article": False, "images": images, "text": show["text"].strip()}
     if post_id in posts_by_id:
         return {**posts_by_id[post_id], **base}
-    _, title, description = fetch_article(url)
-    lead = f"From the {BLOGS[blog][0]} blog: {title}"
-    for text in (f"{lead}\n\n{description}", lead):
-        post = {**base, "text": text}
+    # no written caption: use the article's opening answer, cut to whole sentences that fit
+    _, content, _ = x_article_content(url, BLOGS[blog][0])
+    opening = content["blocks"][0]["text"] if content["blocks"] else fetch_article(url)[2]
+    sentences = re.split(r"(?<=[.!?])\s+", opening)
+    for n in range(len(sentences), 0, -1):
+        post = {**base, "text": " ".join(sentences[:n]) + " 👇"}
         if not any(problems(post, p) for p in ("x", "bluesky")):
             return post
-    return post
+    return {**base, "text": f"From the {BLOGS[blog][0]} blog: {fetch_article(url)[1]}"}
 
 
 def next_article(blog, posts, state):
@@ -721,8 +723,19 @@ def post_x_article(post):
             warn(f"X article cover failed, publishing without it: {e}")
     draft = x_request("POST", "https://api.x.com/2/articles/draft", body)["data"]
     data = x_request("POST", f"https://api.x.com/2/articles/{draft['id']}/publish")["data"]
-    return {"id": data["post_id"], "article_id": draft["id"],
-            "url": f"https://x.com/i/web/status/{data['post_id']}", "cost_usd": None}
+    result = {"id": data["post_id"], "article_id": draft["id"],
+              "url": f"https://x.com/i/web/status/{data['post_id']}", "cost_usd": None}
+    # The article API takes no text, so the caption goes out as a quote of the article.
+    caption = x_text(post)
+    if caption:
+        try:
+            quote = x_request("POST", "https://api.x.com/2/tweets",
+                              {"text": caption, "quote_tweet_id": data["post_id"]})["data"]
+            result.update(caption_id=quote["id"], url=f"https://x.com/i/web/status/{quote['id']}",
+                          cost_usd=x_cost(caption))
+        except Exception as e:
+            warn(f"X article published, but its caption failed: {e}")
+    return result
 
 
 def post_x(post):
@@ -956,7 +969,8 @@ def show(post, platform):
         log(f"# {title}")
         for block in blocks[:6]:
             log(f"[{block['type']}] {block['text'][:160]}")
-        log(f"... {len(blocks) - 6} more blocks\n" if len(blocks) > 6 else "")
+        log(f"... {len(blocks) - 6} more blocks" if len(blocks) > 6 else "")
+        log(f"[caption, quoting the article]\n{x_text(post)}\n")
         return
     text = planned_text(post, platform)
     extra = f", ${x_cost(text):.3f}" if platform == "x" else ""

@@ -3276,3 +3276,188 @@ platforms = ["x"]
 text = """
 How long did it take to get your first paying user?
 """
+
+# ---------------------------------------------------------------------------
+# Captions for X Articles. Posted as a quote of the article right after it's
+# published (X's article API takes no text), and used as the Bluesky post text.
+# ---------------------------------------------------------------------------
+
+[[post]]
+id = "launchorbit-blog-product-launch-announcement-examples"
+kind = "article"
+text = """
+A launch announcement gets two lines. Say what it is, who it's for and what to do next, then give one link.
+
+Write it once, then adapt it for email, LinkedIn, X and communities. Examples below 👇
+"""
+link = "https://launchorbit.co/blog/product-launch-announcement-examples"
+
+[[post]]
+id = "launchorbit-blog-get-recommended-by-chatgpt-startup"
+kind = "article"
+text = """
+Want ChatGPT to recommend your startup? Make it easy to describe in one sentence, and get it mentioned the same way on several sites crawlers can read.
+
+Nobody can guarantee it, but the inputs are known 👇
+"""
+link = "https://launchorbit.co/blog/get-recommended-by-chatgpt-startup"
+
+[[post]]
+id = "launchorbit-blog-product-page-seo"
+kind = "article"
+text = """
+Your product page has one job: say what the product is, in the words people actually search.
+
+Your brand name is easy to rank for. The category takes a real page. Here's how 👇
+"""
+link = "https://launchorbit.co/blog/product-page-seo"
+
+[[post]]
+id = "launchorbit-blog-dofollow-vs-nofollow-directory-backlinks"
+kind = "article"
+text = """
+Dofollow vs nofollow matters less than most guides say. Google treats nofollow as a hint, not a ban.
+
+The real value of a launch listing is getting your site found and crawled 👇
+"""
+link = "https://launchorbit.co/blog/dofollow-vs-nofollow-directory-backlinks"
+
+[[post]]
+id = "launchorbit-blog-backlinks-for-new-startup"
+kind = "article"
+text = """
+A new site doesn't need hundreds of backlinks. Start with 10 to 20 trustworthy listings, then earn mentions from people who actually use your product.
+
+A 4-week plan 👇
+"""
+link = "https://launchorbit.co/blog/backlinks-for-new-startup"
+
+[[post]]
+id = "launchorbit-blog-launching-an-ai-product"
+kind = "article"
+text = """
+Launching an AI product? Stop leading with "AI".
+
+Lead with one specific person, one specific job, and proof that it does the job. How to stand out 👇
+"""
+link = "https://launchorbit.co/blog/launching-an-ai-product"
+
+[[post]]
+id = "launchorbit-blog-convert-launch-traffic-to-signups"
+kind = "article"
+text = """
+Lots of launch traffic, few signups? Find where people drop off: before they get it, before they see a reason to sign up, or in the form.
+
+Fix the earliest leak first 👇
+"""
+link = "https://launchorbit.co/blog/convert-launch-traffic-to-signups"
+
+[[post]]
+id = "launchorbit-blog-marketing-a-side-project-no-budget"
+kind = "article"
+text = """
+No budget for your side project? Pick one or two free places where your users already hang out, and show up every week with something useful.
+
+A 4-hour plan 👇
+"""
+link = "https://launchorbit.co/blog/marketing-a-side-project-no-budget"
+
+[[post]]
+id = "launchorbit-blog-get-feedback-on-startup-idea"
+kind = "article"
+text = """
+"What do you think?" gets polite, useless answers.
+
+Show a specific thing to a specific group and ask one narrow question. Then weigh answers by who has actually had the problem 👇
+"""
+link = "https://launchorbit.co/blog/get-feedback-on-startup-idea"
+
+[[post]]
+id = "tryseo-blog-best-ai-visibility-tools"
+kind = "article"
+text = """
+Which AI visibility tool is worth paying for? It depends on what you already use and how many questions you track.
+
+Features and prices compared 👇
+"""
+link = "https://tryseo.org/blog/best-ai-visibility-tools"
+
+[[post]]
+id = "tryseo-blog-ai-visibility-tools"
+kind = "article"
+text = """
+An AI visibility tool asks ChatGPT, Gemini and Perplexity your customers' questions and records whether you're named.
+
+For a small business, the simplest one that tracks real questions wins 👇
+"""
+link = "https://tryseo.org/blog/ai-visibility-tools"
+
+[[post]]
+id = "tryseo-blog-aeo-marketing-content-ai-assistants-quote"
+kind = "article"
+text = """
+AI assistants quote passages, not pages.
+
+Put a direct answer at the top of each section, back it with specific facts, and make every section make sense on its own 👇
+"""
+link = "https://tryseo.org/blog/aeo-marketing-content-ai-assistants-quote"
+
+[[post]]
+id = "tryseo-blog-aeo-vs-geo"
+kind = "article"
+text = """
+AEO or GEO? Mostly the same thing: making your content easy for AI tools to find, trust and quote.
+
+Where the terms came from and which one to care about 👇
+"""
+link = "https://tryseo.org/blog/aeo-vs-geo"
+
+[[post]]
+id = "tryseo-blog-what-is-aeo-in-marketing"
+kind = "article"
+text = """
+AEO means answer engine optimization: writing your content so AI assistants pick it as the answer, and name your business when they do.
+
+A plain-English definition 👇
+"""
+link = "https://tryseo.org/blog/what-is-aeo-in-marketing"
+
+[[post]]
+id = "tryseo-blog-answer-engine-optimization-aeo-guide"
+kind = "article"
+text = """
+People ask ChatGPT and Google's AI what to buy. AEO is how you show up in those answers.
+
+For a small business, it's mostly clear answers to real customer questions 👇
+"""
+link = "https://tryseo.org/blog/answer-engine-optimization-aeo-guide"
+
+[[post]]
+id = "tryseo-blog-google-ai-overviews-sources"
+kind = "article"
+text = """
+Ranking on Google doesn't mean AI Overviews will cite you.
+
+Pages get picked when they're indexed, allowed in snippets, and give a clear answer that stands on its own 👇
+"""
+link = "https://tryseo.org/blog/google-ai-overviews-sources"
+
+[[post]]
+id = "tryseo-blog-ai-search-tools"
+kind = "article"
+text = """
+ChatGPT, Gemini, Perplexity, Copilot, AI Overviews: which ones matter for your business?
+
+What each one does, and how to check if they mention you 👇
+"""
+link = "https://tryseo.org/blog/ai-search-tools"
+
+[[post]]
+id = "tryseo-blog-best-ai-search-engine"
+kind = "article"
+text = """
+There's no single best AI search engine.
+
+Perplexity if you want sources, ChatGPT for back-and-forth, Gemini if you live in Google's apps. Compared 👇
+"""
+link = "https://tryseo.org/blog/best-ai-search-engine"
