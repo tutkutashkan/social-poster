@@ -2268,15 +2268,22 @@
   },
   "tryseo-blog-what-is-llms-txt": {
     "x": {
-      "id": "2124847256108970152",
-      "url": "https://x.com/i/web/status/2124847256108970152",
-      "cost_usd": 0.2,
-      "posted_at": "2026-11-23T12:47:18Z"
+      "id": "2128788312336781576",
+      "article_id": "2128788310801743872",
+      "url": "https://x.com/i/web/status/2128788312336781576",
+      "cost_usd": null,
+      "posted_at": "2026-12-04T09:47:39Z"
     },
     "bluesky": {
       "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n3mbqpnxld2r",
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n3mbqpnxld2r",
       "posted_at": "2026-12-01T12:47:21Z"
+    },
+    "x_earlier": {
+      "id": "2124847256108970152",
+      "url": "https://x.com/i/web/status/2124847256108970152",
+      "cost_usd": 0.2,
+      "posted_at": "2026-11-23T12:47:18Z"
     }
   },
   "reach-03": {
