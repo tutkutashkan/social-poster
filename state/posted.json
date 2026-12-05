@@ -2624,10 +2624,23 @@
   },
   "tryseo-blog-ai-search-tools": {
     "x": {
+      "id": "2129195970923790607",
+      "article_id": "2129195969321553920",
+      "url": "https://x.com/i/web/status/2129195972588920957",
+      "cost_usd": 0.015,
+      "caption_id": "2129195972588920957",
+      "posted_at": "2026-12-05T12:47:33Z"
+    },
+    "x_earlier": {
       "id": "2126296804820185098",
       "url": "https://x.com/i/web/status/2126296804820185098",
       "cost_usd": 0.2,
       "posted_at": "2026-11-27T12:47:17Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n3wdmtjjkt24",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n3wdmtjjkt24",
+      "posted_at": "2026-12-05T12:47:35Z"
     }
   },
   "reach-16": {
