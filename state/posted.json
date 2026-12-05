@@ -2397,15 +2397,23 @@
   },
   "launchorbit-blog-write-a-clear-product-description": {
     "x": {
-      "id": "2125307812989567096",
-      "url": "https://x.com/i/web/status/2125307812989567096",
-      "cost_usd": 0.2,
-      "posted_at": "2026-11-24T19:17:23Z"
+      "id": "2129173383724081374",
+      "article_id": "2129173382675476480",
+      "url": "https://x.com/i/web/status/2129173385078792560",
+      "cost_usd": 0.015,
+      "caption_id": "2129173385078792560",
+      "posted_at": "2026-12-05T11:17:47Z"
     },
     "bluesky": {
       "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n33ebzdsqf2k",
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n33ebzdsqf2k",
       "posted_at": "2026-11-24T19:17:33Z"
+    },
+    "x_earlier": {
+      "id": "2125307812989567096",
+      "url": "https://x.com/i/web/status/2125307812989567096",
+      "cost_usd": 0.2,
+      "posted_at": "2026-11-24T19:17:23Z"
     }
   },
   "connect-05": {
