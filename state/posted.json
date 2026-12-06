@@ -2813,10 +2813,22 @@
   },
   "tryseo-blog-how-chatgpt-recommends-businesses": {
     "x": {
+      "id": "2129558322269344174",
+      "url": "https://x.com/i/web/status/2129558322269344174",
+      "cost_usd": 0.015,
+      "format": "slides",
+      "posted_at": "2026-12-06T12:47:24Z"
+    },
+    "x_earlier": {
       "id": "2127021612641943586",
       "url": "https://x.com/i/web/status/2127021612641943586",
       "cost_usd": 0.2,
       "posted_at": "2026-11-29T12:47:25Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n3yu3k4iga2x",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n3yu3k4iga2x",
+      "posted_at": "2026-12-06T12:47:28Z"
     }
   },
   "reach-22": {
