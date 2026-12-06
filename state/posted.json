@@ -2719,10 +2719,23 @@
   },
   "tryseo-blog-google-ai-overviews-sources": {
     "x": {
+      "id": "2129513092023238783",
+      "article_id": "2129513090383298560",
+      "url": "https://x.com/i/web/status/2129513093717749841",
+      "cost_usd": 0.015,
+      "caption_id": "2129513093717749841",
+      "posted_at": "2026-12-06T09:47:40Z"
+    },
+    "x_earlier": {
       "id": "2126659189212840351",
       "url": "https://x.com/i/web/status/2126659189212840351",
       "cost_usd": 0.2,
       "posted_at": "2026-11-28T12:47:16Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n3yk23sfxk2k",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n3yk23sfxk2k",
+      "posted_at": "2026-12-06T09:47:42Z"
     }
   },
   "reach-19": {
