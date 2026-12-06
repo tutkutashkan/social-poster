@@ -2434,15 +2434,23 @@
   },
   "launchorbit-blog-how-to-launch-a-startup-product": {
     "x": {
-      "id": "2125504142504611936",
-      "url": "https://x.com/i/web/status/2125504142504611936",
-      "cost_usd": 0.2,
-      "posted_at": "2026-11-25T08:17:32Z"
+      "id": "2129490474771918862",
+      "article_id": "2129490473484165120",
+      "url": "https://x.com/i/web/status/2129490476239855837",
+      "cost_usd": 0.015,
+      "caption_id": "2129490476239855837",
+      "posted_at": "2026-12-06T08:17:48Z"
     },
     "bluesky": {
       "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n34pvcjlrk22",
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n34pvcjlrk22",
       "posted_at": "2026-11-25T08:17:51Z"
+    },
+    "x_earlier": {
+      "id": "2125504142504611936",
+      "url": "https://x.com/i/web/status/2125504142504611936",
+      "cost_usd": 0.2,
+      "posted_at": "2026-11-25T08:17:32Z"
     }
   },
   "reach-08": {
