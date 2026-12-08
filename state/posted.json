@@ -3293,5 +3293,20 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n45kxklgzw2a",
       "posted_at": "2026-12-08T09:47:29Z"
     }
+  },
+  "tryseo-blog-aeo-vs-geo": {
+    "x": {
+      "id": "2130283135346639358",
+      "article_id": "2130283133954031616",
+      "url": "https://x.com/i/web/status/2130283137162793058",
+      "cost_usd": 0.015,
+      "caption_id": "2130283137162793058",
+      "posted_at": "2026-12-08T12:47:33Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n45uzlgsbm2i",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n45uzlgsbm2i",
+      "posted_at": "2026-12-08T12:47:34Z"
+    }
   }
 }
