@@ -3348,5 +3348,19 @@
       "cost_usd": 0.015,
       "posted_at": "2026-12-08T22:47:15Z"
     }
+  },
+  "tryseo-blog-aeo-optimization-steps": {
+    "x": {
+      "id": "2130600188548890872",
+      "url": "https://x.com/i/web/status/2130600188548890872",
+      "cost_usd": 0.015,
+      "format": "slides",
+      "posted_at": "2026-12-09T09:47:24Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n4a3ggisff2r",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4a3ggisff2r",
+      "posted_at": "2026-12-09T09:47:28Z"
+    }
   }
 }
