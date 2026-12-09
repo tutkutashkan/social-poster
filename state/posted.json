@@ -2878,15 +2878,23 @@
   },
   "launchorbit-blog-are-startup-directories-worth-it": {
     "x": {
-      "id": "2127119740711976977",
-      "url": "https://x.com/i/web/status/2127119740711976977",
-      "cost_usd": 0.2,
-      "posted_at": "2026-11-29T19:17:20Z"
+      "id": "2130622918316986619",
+      "article_id": "2130622916471529472",
+      "url": "https://x.com/i/web/status/2130622919914955092",
+      "cost_usd": 0.015,
+      "caption_id": "2130622919914955092",
+      "posted_at": "2026-12-09T11:17:44Z"
     },
     "bluesky": {
       "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n3hwmumsdy2u",
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n3hwmumsdy2u",
       "posted_at": "2026-11-29T19:17:42Z"
+    },
+    "x_earlier": {
+      "id": "2127119740711976977",
+      "url": "https://x.com/i/web/status/2127119740711976977",
+      "cost_usd": 0.2,
+      "posted_at": "2026-11-29T19:17:20Z"
     }
   },
   "reach-23": {
