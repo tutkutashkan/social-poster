@@ -3370,5 +3370,20 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4a3ggisff2r",
       "posted_at": "2026-12-09T09:47:28Z"
     }
+  },
+  "tryseo-blog-aeo-marketing-content-ai-assistants-quote": {
+    "x": {
+      "id": "2130645531068174562",
+      "article_id": "2130645529361018880",
+      "url": "https://x.com/i/web/status/2130645532557066499",
+      "cost_usd": 0.015,
+      "caption_id": "2130645532557066499",
+      "posted_at": "2026-12-09T12:47:35Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n4afikg57d2j",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4afikg57d2j",
+      "posted_at": "2026-12-09T12:47:36Z"
+    }
   }
 }
