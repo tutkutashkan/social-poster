@@ -2986,15 +2986,23 @@
   },
   "launchorbit-blog-how-to-get-upvotes-on-product-launch": {
     "x": {
-      "id": "2127678423027818546",
-      "url": "https://x.com/i/web/status/2127678423027818546",
-      "cost_usd": 0.2,
-      "posted_at": "2026-12-01T08:17:21Z"
+      "id": "2130985307281719360",
+      "article_id": "2130985305977372672",
+      "url": "https://x.com/i/web/status/2130985308770758849",
+      "cost_usd": 0.015,
+      "caption_id": "2130985308770758849",
+      "posted_at": "2026-12-10T11:17:44Z"
     },
     "bluesky": {
       "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n3lsojh5hy2f",
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n3lsojh5hy2f",
       "posted_at": "2026-12-01T08:17:40Z"
+    },
+    "x_earlier": {
+      "id": "2127678423027818546",
+      "url": "https://x.com/i/web/status/2127678423027818546",
+      "cost_usd": 0.2,
+      "posted_at": "2026-12-01T08:17:21Z"
     }
   },
   "reach-27": {
