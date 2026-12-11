@@ -3042,6 +3042,14 @@
       "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n3mxkoglnb2v",
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n3mxkoglnb2v",
       "posted_at": "2026-12-01T19:17:40Z"
+    },
+    "x": {
+      "id": "2131302404226265147",
+      "article_id": "2131302402611441664",
+      "url": "https://x.com/i/web/status/2131302405685875132",
+      "cost_usd": 0.015,
+      "caption_id": "2131302405685875132",
+      "posted_at": "2026-12-11T08:17:46Z"
     }
   },
   "connect-18": {
