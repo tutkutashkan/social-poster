@@ -3539,5 +3539,20 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4k5cwia3i2x",
       "posted_at": "2026-12-13T09:47:55Z"
     }
+  },
+  "launchorbit-blog-marketing-a-side-project-no-budget": {
+    "x": {
+      "id": "2132072478889615373",
+      "article_id": "2132072477211992064",
+      "url": "https://x.com/i/web/status/2132072480655458650",
+      "cost_usd": 0.015,
+      "caption_id": "2132072480655458650",
+      "posted_at": "2026-12-13T11:17:46Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n4kcdrasql2q",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4kcdrasql2q",
+      "posted_at": "2026-12-13T11:17:52Z"
+    }
   }
 }
