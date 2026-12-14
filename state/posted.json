@@ -3599,5 +3599,20 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4mnrscnjq2o",
       "posted_at": "2026-12-14T09:47:53Z"
     }
+  },
+  "launchorbit-blog-launching-an-ai-product": {
+    "x": {
+      "id": "2132434837881405517",
+      "article_id": "2132434836170100736",
+      "url": "https://x.com/i/web/status/2132434839336841395",
+      "cost_usd": 0.015,
+      "caption_id": "2132434839336841395",
+      "posted_at": "2026-12-14T11:17:39Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n4msshzvl62o",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4msshzvl62o",
+      "posted_at": "2026-12-14T11:17:45Z"
+    }
   }
 }
