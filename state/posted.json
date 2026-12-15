@@ -3644,5 +3644,20 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4oz7t5lyd2w",
       "posted_at": "2026-12-15T08:17:55Z"
     }
+  },
+  "tryseo-blog-generative-engine-optimization-tools": {
+    "x": {
+      "id": "2132774564715188552",
+      "article_id": "2132774563079434241",
+      "url": "https://x.com/i/web/status/2132774566233563535",
+      "cost_usd": 0.015,
+      "caption_id": "2132774566233563535",
+      "posted_at": "2026-12-15T09:47:36Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n4p6aavafs2l",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4p6aavafs2l",
+      "posted_at": "2026-12-15T09:47:37Z"
+    }
   }
 }
