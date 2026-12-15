@@ -3629,5 +3629,20 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4mxt46cmp24",
       "posted_at": "2026-12-14T12:47:34Z"
     }
+  },
+  "launchorbit-blog-backlinks-for-new-startup": {
+    "x": {
+      "id": "2132751955709554867",
+      "article_id": "2132751953809534976",
+      "url": "https://x.com/i/web/status/2132751957341213126",
+      "cost_usd": 0.015,
+      "caption_id": "2132751957341213126",
+      "posted_at": "2026-12-15T08:17:46Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n4oz7t5lyd2w",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4oz7t5lyd2w",
+      "posted_at": "2026-12-15T08:17:55Z"
+    }
   }
 }
