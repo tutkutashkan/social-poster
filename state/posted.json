@@ -3674,5 +3674,20 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4pdbvkfzd2t",
       "posted_at": "2026-12-15T11:18:02Z"
     }
+  },
+  "tryseo-blog-what-is-generative-engine-optimization": {
+    "x": {
+      "id": "2132819901769257438",
+      "article_id": "2132819900213211137",
+      "url": "https://x.com/i/web/status/2132819903392469349",
+      "cost_usd": 0.015,
+      "caption_id": "2132819903392469349",
+      "posted_at": "2026-12-15T12:47:45Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n4picf3j7t2l",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4picf3j7t2l",
+      "posted_at": "2026-12-15T12:47:46Z"
+    }
   }
 }
