@@ -3704,5 +3704,20 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4rjp3hroe2c",
       "posted_at": "2026-12-16T08:18:06Z"
     }
+  },
+  "tryseo-blog-aeo-and-geo-one-strategy": {
+    "x": {
+      "id": "2133136979453936123",
+      "article_id": "2133136978162180096",
+      "url": "https://x.com/i/web/status/2133136981182017659",
+      "cost_usd": 0.015,
+      "caption_id": "2133136981182017659",
+      "posted_at": "2026-12-16T09:47:42Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n4ropeqwkb2n",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4ropeqwkb2n",
+      "posted_at": "2026-12-16T09:47:44Z"
+    }
   }
 }
