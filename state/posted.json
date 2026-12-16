@@ -3719,5 +3719,20 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4ropeqwkb2n",
       "posted_at": "2026-12-16T09:47:44Z"
     }
+  },
+  "launchorbit-blog-get-recommended-by-chatgpt-startup": {
+    "x": {
+      "id": "2133159621221105986",
+      "article_id": "2133159619086200832",
+      "url": "https://x.com/i/web/status/2133159622668136472",
+      "cost_usd": 0.015,
+      "caption_id": "2133159622668136472",
+      "posted_at": "2026-12-16T11:17:41Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n4rtqfc3vd2o",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4rtqfc3vd2o",
+      "posted_at": "2026-12-16T11:17:48Z"
+    }
   }
 }
