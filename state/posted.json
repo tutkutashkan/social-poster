@@ -3749,5 +3749,12 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4ryqnjlhn22",
       "posted_at": "2026-12-16T12:47:24Z"
     }
+  },
+  "launchorbit-blog-product-launch-badge": {
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n4u25tnpul2r",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4u25tnpul2r",
+      "posted_at": "2026-12-17T08:18:01Z"
+    }
   }
 }
