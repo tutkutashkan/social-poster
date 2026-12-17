@@ -365,19 +365,20 @@ def fetch_image(url):
 # blog's oldest article that hasn't reached every platform yet (X with the link, and
 # Bluesky as a link card). Each blog has two slots so a backlog catches up; once a
 # blog is caught up its second slot falls back to a reach post. "connect" and
-# "reach" post the next queue.toml post with that `kind`. Articles take the morning
+# "reach" (and "promo", Peak Startups posts) post the next queue.toml post with that `kind`. Articles take the morning
 # runs; #connect sits in US hours, where it does best.
 SLOTS = {
-    8: [["launchorbit", "reach"]],
+    8: [["peakstartups", "promo", "reach"]],
     9: [["tryseo", "reach"]],
-    11: [["launchorbit", "reach"]],
+    11: [["peakstartups", "reach"]],
     12: [["tryseo", "reach"]],
     15: [["connect"]],
     19: [["connect"]],
     21: [["connect"]],
     22: [["connect"]],
 }
-BLOGS = {"launchorbit": ("LaunchOrbit", "https://launchorbit.co"),
+# LaunchOrbit's blog was replaced by Peak Startups on 2026-12-17; its posted articles stay in state.
+BLOGS = {"peakstartups": ("Peak Startups", "https://peakstartups.com"),
          "tryseo": ("TrySEO", "https://tryseo.org")}
 ARTICLE_PLATFORMS = ["x", "bluesky", "linkedin"]
 # Articles go to X as native X Articles (set False to send them to the other platforms
@@ -388,7 +389,7 @@ X_ARTICLES = True
 # Articles mostly about LaunchOrbit or TrySEO themselves stay off X, so the X Articles
 # under your name are general topics. Listed in queue.toml under [x_articles] skip; new
 # articles that mention their own blog's product heavily are skipped automatically.
-BRAND_RE = re.compile(r"Launch ?Orbit|TrySEO|\bwe run\b|\bour (platform|board|engine)\b", re.I)
+BRAND_RE = re.compile(r"Launch ?Orbit|Peak Startups|TrySEO|\bwe run\b|\bour (platform|board|engine)\b", re.I)
 BRAND_PER_1000_WORDS = 5.5
 
 
@@ -1015,7 +1016,7 @@ def cmd_check(args):
     log("\nSchedule (UTC): " + ", ".join(f"{h:02d}:xx " + " + ".join("/".join(k) for k in jobs)
                                        for h, jobs in SLOTS.items()))
     log("Next up:")
-    for kind in ["launchorbit", "tryseo", "connect", "reach"]:
+    for kind in [*BLOGS, "promo", "connect", "reach"]:
         if kind in BLOGS:
             try:
                 left = sum(1 for url in blog_urls(kind)

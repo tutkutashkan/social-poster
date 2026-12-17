@@ -3848,3 +3848,172 @@ platforms = ["x"]
 text = """
 Small accounts, this thread is yours. Who are you and what are you building? 👋 #connect #buildinpublic
 """
+
+# ---------------------------------------------------------------------------
+# Peak Startups posts (kind = "promo", 08:17 slot, X with link + Bluesky card) and
+# more reach posts. Peak Startups replaced LaunchOrbit on 2026-12-17.
+# ---------------------------------------------------------------------------
+
+[[post]]
+id = "peakstartups-01"
+kind = "promo"
+platforms = ["x", "bluesky"]
+text = """
+I built Peak Startups, a weekly launch board for founders.
+
+Launch for free, get your own page, and collect upvotes for your first 7 days.
+
+What are you launching next?
+"""
+link = "https://peakstartups.com"
+x_include_link = true
+
+[[post]]
+id = "peakstartups-02"
+kind = "promo"
+platforms = ["x", "bluesky"]
+text = """
+Every week starts a new board on Peak Startups, and the most upvoted launches make it to the top.
+
+Got something to launch this week?
+"""
+link = "https://peakstartups.com"
+x_include_link = true
+
+[[post]]
+id = "peakstartups-03"
+kind = "promo"
+platforms = ["x", "bluesky"]
+text = """
+A free launch on Peak Startups gets its own page, a spot on the weekly and monthly boards, and a place in the startup directory.
+
+What would you launch first?
+"""
+link = "https://peakstartups.com"
+x_include_link = true
+
+[[post]]
+id = "peakstartups-04"
+kind = "promo"
+platforms = ["x", "bluesky"]
+text = """
+Paid spots on Peak Startups never buy upvotes. They go live faster and sit on the home page, but the ranking stays with the community.
+
+How should launch boards rank products?
+"""
+link = "https://peakstartups.com"
+x_include_link = true
+
+[[post]]
+id = "peakstartups-05"
+kind = "promo"
+platforms = ["x", "bluesky"]
+text = """
+Launched something recently? Put it on Peak Startups and see where it lands on this week's board.
+"""
+link = "https://peakstartups.com"
+x_include_link = true
+
+[[post]]
+id = "peakstartups-06"
+kind = "promo"
+platforms = ["x", "bluesky"]
+text = """
+Looking for new tools to try? Peak Startups shows what founders launched this week, ranked by upvotes.
+
+What's the best tool you found this month?
+"""
+link = "https://peakstartups.com"
+x_include_link = true
+
+[[post]]
+id = "peakstartups-07"
+kind = "promo"
+platforms = ["x", "bluesky"]
+text = """
+Every free launch on Peak Startups is reviewed before it goes live, so the board stays full of real products.
+
+Built something? Launch it this week.
+"""
+link = "https://peakstartups.com"
+x_include_link = true
+
+[[post]]
+id = "reach-38"
+kind = "reach"
+platforms = ["x"]
+text = """
+Your landing page has 5 seconds. Spend them on what it does, not how it was built.
+"""
+
+[[post]]
+id = "reach-39"
+kind = "reach"
+platforms = ["x"]
+text = """
+Nobody cares about your tech stack. They care about what it does for them.
+"""
+
+[[post]]
+id = "reach-40"
+kind = "reach"
+platforms = ["x"]
+text = """
+Ship the ugly version. You'll learn more in a week than in a month of polishing.
+"""
+
+[[post]]
+id = "reach-41"
+kind = "reach"
+platforms = ["x"]
+text = """
+The best marketing for a small product is a founder who replies to every comment.
+"""
+
+[[post]]
+id = "reach-42"
+kind = "reach"
+platforms = ["x"]
+text = """
+If you can't explain your product in one sentence, your users can't either.
+"""
+
+[[post]]
+id = "reach-43"
+kind = "reach"
+platforms = ["x"]
+text = """
+Building takes weeks now. Getting people to care still takes months.
+"""
+
+[[post]]
+id = "reach-44"
+kind = "reach"
+platforms = ["x"]
+text = """
+Your first 10 users should come from conversations, not ads.
+"""
+
+[[post]]
+id = "reach-45"
+kind = "reach"
+platforms = ["x"]
+text = """
+Stop adding features. Start asking why people leave.
+"""
+
+[[post]]
+id = "reach-46"
+kind = "reach"
+platforms = ["x"]
+text = """
+A clear pricing page beats a clever one.
+"""
+
+[[post]]
+id = "reach-47"
+kind = "reach"
+platforms = ["x"]
+text = """
+Launching once isn't a strategy. Show up every week.
+"""
