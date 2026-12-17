@@ -3756,5 +3756,20 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4u25tnpul2r",
       "posted_at": "2026-12-17T08:18:01Z"
     }
+  },
+  "tryseo-blog-reddit-quora-ai-recommendations": {
+    "x": {
+      "id": "2133499334297882837",
+      "article_id": "2133499332628537345",
+      "url": "https://x.com/i/web/status/2133499336306852019",
+      "cost_usd": 0.015,
+      "caption_id": "2133499336306852019",
+      "posted_at": "2026-12-17T09:47:35Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n4u7635qi32n",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4u7635qi32n",
+      "posted_at": "2026-12-17T09:47:37Z"
+    }
   }
 }
