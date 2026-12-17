@@ -3801,5 +3801,13 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4uj7xzv6x2t",
       "posted_at": "2026-12-17T12:47:38Z"
     }
+  },
+  "connect-50": {
+    "x": {
+      "id": "2133582302882173104",
+      "url": "https://x.com/i/web/status/2133582302882173104",
+      "cost_usd": 0.015,
+      "posted_at": "2026-12-17T15:17:15Z"
+    }
   }
 }
