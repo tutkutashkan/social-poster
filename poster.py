@@ -1076,6 +1076,10 @@ def run_slot(args):
                 break
         else:
             log(f"{hour:02d}:00 UTC slot ({', '.join(kinds)}): nothing left to post")
+            if any(k not in BLOGS for k in kinds):
+                # an empty queue fails the run, so GitHub emails instead of the slot going quiet
+                warn(f"No {'/'.join(kinds)} posts left in queue.toml. Ask Claude for a new batch.")
+                failures += 1
             continue
         log(f"{hour:02d}:00 UTC slot: {kind} -> {post['id']}")
         for platform in post.get("platforms", PLATFORMS):
@@ -1092,7 +1096,27 @@ def run_slot(args):
                 log(f"x: last post was {since:.0f} min ago (minimum gap {min_gap}), skipping")
                 continue
             failures += publish(post, platform, state, args.dry_run)
-    return 1 if failures else 0
+    return 1 if failures or queue_running_low(posts, state, today) else 0
+
+
+# Fail the run (GitHub then emails) once a queue kind has less than this many days left.
+LOW_QUEUE_DAYS = 2
+
+
+def queue_running_low(posts, state, today):
+    per_day = {}
+    for jobs in SLOTS.values():
+        for kinds in jobs:
+            if kinds[0] not in BLOGS:
+                per_day[kinds[0]] = per_day.get(kinds[0], 0) + 1
+    low = False
+    for kind, daily in per_day.items():
+        left = sum(1 for p in posts if p.get("kind") == kind and is_due(p, today) and "x" not in state.get(p["id"], {}))
+        if left < daily * LOW_QUEUE_DAYS:
+            warn(f"Only {left} {kind} posts left in queue.toml (about {left / daily:.1f} days). "
+                 f"Ask Claude for a new batch.")
+            low = True
+    return low
 
 
 def cmd_run(args):

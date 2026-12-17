@@ -3461,3 +3461,390 @@ There's no single best AI search engine.
 Perplexity if you want sources, ChatGPT for back-and-forth, Gemini if you live in Google's apps. Compared 👇
 """
 link = "https://tryseo.org/blog/best-ai-search-engine"
+
+# ---------------------------------------------------------------------------
+# #connect batch, Dec 17 (US-hours slots, 4 a day).
+# ---------------------------------------------------------------------------
+
+[[post]]
+id = "connect-50"
+kind = "connect"
+platforms = ["x"]
+text = """
+Looking for builders to meet this week:
+
+→ Solo founders
+→ Indie hackers
+→ SaaS builders
+→ App developers
+
+Say hi and share what you're working on 👋 #connect
+"""
+
+[[post]]
+id = "connect-51"
+kind = "connect"
+platforms = ["x"]
+text = """
+Small accounts, let's grow together. Under 1,000 followers and building something? Introduce yourself 👋 #connect #buildinpublic
+"""
+
+[[post]]
+id = "connect-52"
+kind = "connect"
+platforms = ["x"]
+text = """
+Building your first SaaS? Say hi and tell me what it does. #connect #buildinpublic
+"""
+
+[[post]]
+id = "connect-53"
+kind = "connect"
+platforms = ["x"]
+text = """
+Who's doing their own marketing while building the product? Let's connect. What's working for you? #connect #indiehackers
+"""
+
+[[post]]
+id = "connect-54"
+kind = "connect"
+platforms = ["x"]
+text = """
+I want to meet more people building:
+
+→ AI tools
+→ Chrome extensions
+→ Mobile apps
+→ SaaS
+
+What's yours? 👋 #connect
+"""
+
+[[post]]
+id = "connect-55"
+kind = "connect"
+platforms = ["x"]
+text = """
+Founders building with AI, what did you ship this week? Let's connect. #connect #AI
+"""
+
+[[post]]
+id = "connect-56"
+kind = "connect"
+platforms = ["x"]
+text = """
+Who's launching something before the end of the year? Tell me what it is. #connect #buildinpublic
+"""
+
+[[post]]
+id = "connect-57"
+kind = "connect"
+platforms = ["x"]
+text = """
+Solo founders, you're not building alone. Drop your project and meet the people below you. #connect #buildinpublic
+"""
+
+[[post]]
+id = "connect-58"
+kind = "connect"
+platforms = ["x"]
+text = """
+Let's connect if you're building something on nights and weekends. What is it? #connect #indiehackers
+"""
+
+[[post]]
+id = "connect-59"
+kind = "connect"
+platforms = ["x"]
+text = """
+Building in public?
+
+→ Share your project
+→ Say what you're stuck on
+→ Help the person below you
+
+#connect #buildinpublic
+"""
+
+[[post]]
+id = "connect-60"
+kind = "connect"
+platforms = ["x"]
+text = """
+Small accounts get seen when they show up together. Reply with what you're building 👋 #connect
+"""
+
+[[post]]
+id = "connect-61"
+kind = "connect"
+platforms = ["x"]
+text = """
+Developers who also write their own landing pages, say hi. What are you building? #connect #buildinpublic
+"""
+
+[[post]]
+id = "connect-62"
+kind = "connect"
+platforms = ["x"]
+text = """
+Bootstrappers, say hi. What are you building with zero funding? #connect #bootstrapped
+"""
+
+[[post]]
+id = "connect-63"
+kind = "connect"
+platforms = ["x"]
+text = """
+Looking for more people to follow:
+
+→ Devs who ship
+→ Founders who share what they learn
+→ Designers who code
+
+Say hi 👋 #connect
+"""
+
+[[post]]
+id = "connect-64"
+kind = "connect"
+platforms = ["x"]
+text = """
+Building an app on your own? Let's connect. What does it do? #connect #buildinpublic
+"""
+
+[[post]]
+id = "connect-65"
+kind = "connect"
+platforms = ["x"]
+text = """
+Indie hackers, what's your project and how long have you been building it? #connect #indiehackers
+"""
+
+[[post]]
+id = "connect-66"
+kind = "connect"
+platforms = ["x"]
+text = """
+Who's working on an AI agent or automation right now? Let's connect. #connect #AI
+"""
+
+[[post]]
+id = "connect-67"
+kind = "connect"
+platforms = ["x"]
+text = """
+Under 2,000 followers? This one's for you. Say hi and share what you're building 👋 #connect
+"""
+
+[[post]]
+id = "connect-68"
+kind = "connect"
+platforms = ["x"]
+text = """
+End of the year check-in: what did you build in 2026? Let's connect. #connect #buildinpublic
+"""
+
+[[post]]
+id = "connect-69"
+kind = "connect"
+platforms = ["x"]
+text = """
+Developers turning side projects into businesses, let's connect. What's yours? #connect #indiehackers
+"""
+
+[[post]]
+id = "connect-70"
+kind = "connect"
+platforms = ["x"]
+text = """
+I want my timeline full of builders:
+
+→ Solo founders
+→ Vibe coders
+→ Indie devs
+→ Makers
+
+Reply with what you're building 👋 #connect
+"""
+
+[[post]]
+id = "connect-71"
+kind = "connect"
+platforms = ["x"]
+text = """
+First-time founders, let's connect. What are you working on? #connect #buildinpublic
+"""
+
+[[post]]
+id = "connect-72"
+kind = "connect"
+platforms = ["x"]
+text = """
+Who's building with Cursor, Claude Code or Lovable this week? Show me what you made. #connect #AI
+"""
+
+[[post]]
+id = "connect-73"
+kind = "connect"
+platforms = ["x"]
+text = """
+Building something people pay for, or trying to? Say hi 👋 #connect #SaaS
+"""
+
+[[post]]
+id = "connect-74"
+kind = "connect"
+platforms = ["x"]
+text = """
+Small accounts, introduce yourself in one line: name, project, goal for next month 👋 #connect
+"""
+
+[[post]]
+id = "connect-75"
+kind = "connect"
+platforms = ["x"]
+text = """
+Let's connect if you're building and learning to sell at the same time. What's your product? #connect #indiehackers
+"""
+
+[[post]]
+id = "connect-76"
+kind = "connect"
+platforms = ["x"]
+text = """
+Building a SaaS in a niche nobody talks about? I want to hear about it. #connect #SaaS
+"""
+
+[[post]]
+id = "connect-77"
+kind = "connect"
+platforms = ["x"]
+text = """
+Developers with a day job and a side project, say hi. What are you building? #connect #buildinpublic
+"""
+
+[[post]]
+id = "connect-78"
+kind = "connect"
+platforms = ["x"]
+text = """
+Looking for builders to grow with in 2027:
+
+→ SaaS
+→ AI
+→ Mobile
+→ Dev tools
+
+Say hi and tell me what you're making 👋 #connect
+"""
+
+[[post]]
+id = "connect-79"
+kind = "connect"
+platforms = ["x"]
+text = """
+Who's still building over the holidays? Same. What are you working on? #connect #buildinpublic
+"""
+
+[[post]]
+id = "connect-80"
+kind = "connect"
+platforms = ["x"]
+text = """
+Solo devs, what are you shipping this week? Let's connect. #connect #indiehackers
+"""
+
+[[post]]
+id = "connect-81"
+kind = "connect"
+platforms = ["x"]
+text = """
+Let's connect if you're building something you use yourself every day. What is it? #connect #buildinpublic
+"""
+
+[[post]]
+id = "connect-82"
+kind = "connect"
+platforms = ["x"]
+text = """
+Pre-revenue and still shipping? Say hi 👋 Let's connect. #connect #bootstrapped
+"""
+
+[[post]]
+id = "connect-83"
+kind = "connect"
+platforms = ["x"]
+text = """
+Founders doing everything alone, from code to support: let's connect. What are you building? #connect #solofounder
+"""
+
+[[post]]
+id = "connect-84"
+kind = "connect"
+platforms = ["x"]
+text = """
+Growing from zero followers? Let's do it together. Reply with your project 👋 #connect
+"""
+
+[[post]]
+id = "connect-85"
+kind = "connect"
+platforms = ["x"]
+text = """
+Small accounts, let's make this thread big. Say hi and share what you're building 👋 #connect
+"""
+
+[[post]]
+id = "connect-86"
+kind = "connect"
+platforms = ["x"]
+text = """
+Who here is building a tool for creators? Let's connect. What does it do? #connect #buildinpublic
+"""
+
+[[post]]
+id = "connect-87"
+kind = "connect"
+platforms = ["x"]
+text = """
+Let's connect if you're into SEO, content or getting found online. What are you working on? #connect #SEO
+"""
+
+[[post]]
+id = "connect-88"
+kind = "connect"
+platforms = ["x"]
+text = """
+Builders, what's one thing you shipped this month? Let's connect. #connect #buildinpublic
+"""
+
+[[post]]
+id = "connect-89"
+kind = "connect"
+platforms = ["x"]
+text = """
+New year, new project? Tell me what you're starting in January. #connect #buildinpublic
+"""
+
+[[post]]
+id = "connect-90"
+kind = "connect"
+platforms = ["x"]
+text = """
+Looking for people building in public in 2027:
+
+→ Founders
+→ Developers
+→ Designers
+→ Marketers
+
+Say hi 👋 #connect
+"""
+
+[[post]]
+id = "connect-91"
+kind = "connect"
+platforms = ["x"]
+text = """
+Small accounts, this thread is yours. Who are you and what are you building? 👋 #connect #buildinpublic
+"""
