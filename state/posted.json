@@ -3869,5 +3869,20 @@
       "cost_usd": 0.015,
       "posted_at": "2026-12-18T11:17:18Z"
     }
+  },
+  "tryseo-blog-how-much-do-seo-services-cost": {
+    "x": {
+      "id": "2133907034743390668",
+      "article_id": "2133907032860184576",
+      "url": "https://x.com/i/web/status/2133907036433744221",
+      "cost_usd": 0.015,
+      "caption_id": "2133907036433744221",
+      "posted_at": "2026-12-18T12:47:38Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n4wzowwj6c2a",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n4wzowwj6c2a",
+      "posted_at": "2026-12-18T12:47:39Z"
+    }
   }
 }
