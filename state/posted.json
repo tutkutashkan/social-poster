@@ -4136,5 +4136,13 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n5amhhczih2i",
       "posted_at": "2026-12-22T08:17:27Z"
     }
+  },
+  "reach-44": {
+    "x": {
+      "id": "2135311362444476693",
+      "url": "https://x.com/i/web/status/2135311362444476693",
+      "cost_usd": 0.015,
+      "posted_at": "2026-12-22T09:47:55Z"
+    }
   }
 }
