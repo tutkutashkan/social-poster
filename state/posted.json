@@ -4350,5 +4350,20 @@
       "cost_usd": 0.015,
       "posted_at": "2026-12-24T22:47:16Z"
     }
+  },
+  "tryseo-blog-keyword-gap-analysis": {
+    "x": {
+      "id": "2136398499369378041",
+      "article_id": "2136398497469407232",
+      "url": "https://x.com/i/web/status/2136398500698947749",
+      "cost_usd": 0.015,
+      "caption_id": "2136398500698947749",
+      "posted_at": "2026-12-25T09:47:49Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n5icvubxju2r",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n5icvubxju2r",
+      "posted_at": "2026-12-25T09:47:51Z"
+    }
   }
 }
