@@ -4442,5 +4442,13 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n5l5ggi65e2e",
       "posted_at": "2026-12-26T12:47:43Z"
     }
+  },
+  "connect-86": {
+    "x": {
+      "id": "2136843869740585389",
+      "url": "https://x.com/i/web/status/2136843869740585389",
+      "cost_usd": 0.015,
+      "posted_at": "2026-12-26T15:17:33Z"
+    }
   }
 }
