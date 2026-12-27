@@ -4504,5 +4504,13 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n5nnv6ve4p2r",
       "posted_at": "2026-12-27T12:47:38Z"
     }
+  },
+  "connect-90": {
+    "x": {
+      "id": "2137206186478801171",
+      "url": "https://x.com/i/web/status/2137206186478801171",
+      "cost_usd": 0.015,
+      "posted_at": "2026-12-27T15:17:17Z"
+    }
   }
 }
