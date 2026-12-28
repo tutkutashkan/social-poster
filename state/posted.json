@@ -4520,5 +4520,20 @@
       "cost_usd": 0.015,
       "posted_at": "2026-12-27T19:17:17Z"
     }
+  },
+  "tryseo-blog-ai-seo-content-that-ranks": {
+    "x": {
+      "id": "2137485669903524346",
+      "article_id": "2137485668448088064",
+      "url": "https://x.com/i/web/status/2137485671245758859",
+      "cost_usd": 0.015,
+      "caption_id": "2137485671245758859",
+      "posted_at": "2026-12-28T09:47:51Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n5pucnqnav2e",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n5pucnqnav2e",
+      "posted_at": "2026-12-28T09:47:52Z"
+    }
   }
 }
