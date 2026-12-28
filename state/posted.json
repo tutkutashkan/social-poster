@@ -4535,5 +4535,20 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n5pucnqnav2e",
       "posted_at": "2026-12-28T09:47:52Z"
     }
+  },
+  "tryseo-blog-ai-seo-articles-vs-freelance-writer": {
+    "x": {
+      "id": "2137530975215046915",
+      "article_id": "2137530973398933504",
+      "url": "https://x.com/i/web/status/2137530976959938908",
+      "cost_usd": 0.015,
+      "caption_id": "2137530976959938908",
+      "posted_at": "2026-12-28T12:47:53Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n5q6emfcad2t",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n5q6emfcad2t",
+      "posted_at": "2026-12-28T12:47:55Z"
+    }
   }
 }
