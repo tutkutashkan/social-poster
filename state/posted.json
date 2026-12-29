@@ -4550,5 +4550,20 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n5q6emfcad2t",
       "posted_at": "2026-12-28T12:47:55Z"
     }
+  },
+  "tryseo-blog-seo-content-automation-small-business": {
+    "x": {
+      "id": "2137847978291269937",
+      "article_id": "2137847976798175232",
+      "url": "https://x.com/i/web/status/2137847979688038408",
+      "cost_usd": 0.015,
+      "caption_id": "2137847979688038408",
+      "posted_at": "2026-12-29T09:47:32Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n5seqzo5652w",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n5seqzo5652w",
+      "posted_at": "2026-12-29T09:47:33Z"
+    }
   }
 }
