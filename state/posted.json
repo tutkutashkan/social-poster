@@ -4595,5 +4595,20 @@
       "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n5xfpkfmvz2o",
       "posted_at": "2026-12-31T09:47:56Z"
     }
+  },
+  "tryseo-blog-how-often-should-a-small-business-blog": {
+    "x": {
+      "id": "2138935143280652634",
+      "article_id": "2138935141653213184",
+      "url": "https://x.com/i/web/status/2138935144949944338",
+      "cost_usd": 0.015,
+      "caption_id": "2138935144949944338",
+      "posted_at": "2027-01-01T09:47:32Z"
+    },
+    "bluesky": {
+      "id": "at://did:plc:dy3jtsyrqrlialgspkmzu57v/app.bsky.feed.post/3n5zw5sseav2t",
+      "url": "https://bsky.app/profile/did:plc:dy3jtsyrqrlialgspkmzu57v/post/3n5zw5sseav2t",
+      "posted_at": "2027-01-01T09:47:34Z"
+    }
   }
 }
