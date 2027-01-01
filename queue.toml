@@ -4017,3 +4017,1166 @@ platforms = ["x"]
 text = """
 Launching once isn't a strategy. Show up every week.
 """
+
+# ---------------------------------------------------------------------------
+# January 2027 batch: 84 #connect posts (3 weeks) and 45 reach posts.
+# ---------------------------------------------------------------------------
+
+[[post]]
+id = "connect-92"
+kind = "connect"
+platforms = ["x"]
+text = '''
+First week of 2027. I want to meet people building:
+
+→ AI agents
+→ Mobile apps
+→ SaaS
+→ Browser extensions
+
+What's yours? 👋 #connect
+'''
+
+[[post]]
+id = "connect-93"
+kind = "connect"
+platforms = ["x"]
+text = '''
+What are you building in 2027? One line is enough. #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-94"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Who's building AI agents that do real work for people? Tell me what yours handles. #connect #AI
+'''
+
+[[post]]
+id = "connect-95"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Accounts under 1,500 followers, roll call. What are you building? 👋 #connect
+'''
+
+[[post]]
+id = "connect-96"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Looking to fill my feed with:
+
+→ People shipping every week
+→ People on their first product
+→ People on their fifth
+
+Which one are you? 👋 #connect
+'''
+
+[[post]]
+id = "connect-97"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Mobile devs, what app are you working on this month? #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-98"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Who set a launch date for January? Tell me the product and the day. #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-99"
+kind = "connect"
+platforms = ["x"]
+text = '''
+AI founders, what does your product do that ChatGPT can't? #connect #AI
+'''
+
+[[post]]
+id = "connect-100"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Anyone else coding after dinner instead of watching TV? What are you making? #connect #indiehackers
+'''
+
+[[post]]
+id = "connect-101"
+kind = "connect"
+platforms = ["x"]
+text = '''
+If any of these is you, say hi 👋
+
+→ Building alone
+→ No investors
+→ No audience yet
+→ Still shipping
+
+#connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-102"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Designers building their own products, where are you? Show me what you're making. #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-103"
+kind = "connect"
+platforms = ["x"]
+text = '''
+What did you ship on your product in the last 7 days? Small things count. #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-104"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Building a tool for a job you used to do? I'd love to hear the story. #connect #indiehackers
+'''
+
+[[post]]
+id = "connect-105"
+kind = "connect"
+platforms = ["x"]
+text = '''
+I want to talk to more people who build for:
+
+→ Developers
+→ Creators
+→ Local businesses
+→ Students
+
+Who do you build for? #connect
+'''
+
+[[post]]
+id = "connect-106"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Your product, your country, your stack. Go 👇 #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-107"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Who's automating something boring right now? Tell me what it is. #connect #AI
+'''
+
+[[post]]
+id = "connect-108"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Fewer than 500 followers and working on something good? Let me see it 👋 #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-109"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Founders with zero customers today, what are you trying this week to get the first one? #connect #indiehackers
+'''
+
+[[post]]
+id = "connect-110"
+kind = "connect"
+platforms = ["x"]
+text = '''
+iOS or Android builders, drop your app's name and what it does. #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-111"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Say hi if you're building with:
+
+→ Claude Code
+→ Cursor
+→ Codex
+→ Your own two hands
+
+What are you making? 👋 #connect
+'''
+
+[[post]]
+id = "connect-112"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Who here quit a job to build? Who's planning to? Tell me about it. #connect #solofounder
+'''
+
+[[post]]
+id = "connect-113"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Got a product but no idea how to market it? You're in good company. What is it? #connect #indiehackers
+'''
+
+[[post]]
+id = "connect-114"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Extension and plugin makers, what does yours add? #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-115"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Show me a product built by one person. Yours or someone else's. #connect #solofounder
+'''
+
+[[post]]
+id = "connect-116"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Three questions for builders:
+
+→ What is it?
+→ Who is it for?
+→ What's the next feature?
+
+Answer any of them 👋 #connect
+'''
+
+[[post]]
+id = "connect-117"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Backend people, frontend people, people who do both badly: what are you building? #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-118"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Who's working on voice, video or image AI? Tell me what you're making. #connect #AI
+'''
+
+[[post]]
+id = "connect-119"
+kind = "connect"
+platforms = ["x"]
+text = '''
+New to X and building something? Say hi here, it's a good place to start 👋 #connect
+'''
+
+[[post]]
+id = "connect-120"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Self-funded founders, what's the product and how far along is it? #connect #bootstrapped
+'''
+
+[[post]]
+id = "connect-121"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Looking for builders from everywhere:
+
+→ Europe
+→ Asia
+→ Africa
+→ The Americas
+
+Where are you, and what are you making? 👋 #connect
+'''
+
+[[post]]
+id = "connect-122"
+kind = "connect"
+platforms = ["x"]
+text = '''
+What problem annoyed you enough to start building? #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-123"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Micro-SaaS builders, what does yours do and who pays for it? #connect #SaaS
+'''
+
+[[post]]
+id = "connect-124"
+kind = "connect"
+platforms = ["x"]
+text = '''
+If your side project had to fit in six words, what would they be? #connect #indiehackers
+'''
+
+[[post]]
+id = "connect-125"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Who's rebuilding something this month instead of starting over? Tell me why. #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-126"
+kind = "connect"
+platforms = ["x"]
+text = '''
+I'd like to know more:
+
+→ Solo SaaS founders
+→ Game devs
+→ Tool makers
+→ App designers
+
+Introduce yourself 👋 #connect
+'''
+
+[[post]]
+id = "connect-127"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Anyone building for teachers, doctors or lawyers? Tell me what you've learned about them. #connect #startups
+'''
+
+[[post]]
+id = "connect-128"
+kind = "connect"
+platforms = ["x"]
+text = '''
+People who build and write about it, what's your project? #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-129"
+kind = "connect"
+platforms = ["x"]
+text = '''
+AI builders, which model is behind your product right now, and what does it do? #connect #AI
+'''
+
+[[post]]
+id = "connect-130"
+kind = "connect"
+platforms = ["x"]
+text = '''
+What's the smallest useful thing you've ever built? #connect #indiehackers
+'''
+
+[[post]]
+id = "connect-131"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Mid-month check for builders:
+
+→ What's done?
+→ What's stuck?
+→ What's next?
+
+Reply and help someone else get unstuck 👋 #connect
+'''
+
+[[post]]
+id = "connect-132"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Building while studying? Tell me your project and what you study. #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-133"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Who's in the "almost ready to launch" phase? What's left? #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-134"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Waiting for more followers before you share your product? Share it here now 👋 #connect
+'''
+
+[[post]]
+id = "connect-135"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Anyone keeping an open source project alive in their spare time? Tell me about it. #connect #opensource
+'''
+
+[[post]]
+id = "connect-136"
+kind = "connect"
+platforms = ["x"]
+text = '''
+My ideal timeline:
+
+→ Launches
+→ Honest lessons
+→ Screenshots of work in progress
+
+If you post any of these, say hi 👋 #connect
+'''
+
+[[post]]
+id = "connect-137"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Who's building something for their own country first? What is it? #connect #startups
+'''
+
+[[post]]
+id = "connect-138"
+kind = "connect"
+platforms = ["x"]
+text = '''
+No-code builders, what have you made so far, and what did you make it with? #connect #nocode
+'''
+
+[[post]]
+id = "connect-139"
+kind = "connect"
+platforms = ["x"]
+text = '''
+What would you build if you had a free month? Or are you already building it? #connect #indiehackers
+'''
+
+[[post]]
+id = "connect-140"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Parents who build products after bedtime, I respect you. What are you working on? #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-141"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Say hi if you've ever:
+
+→ Launched to silence
+→ Shipped at 2am
+→ Bought a domain for an idea
+
+What are you building now? 👋 #connect
+'''
+
+[[post]]
+id = "connect-142"
+kind = "connect"
+platforms = ["x"]
+text = '''
+B2B founders, how do you find people to talk to? And what do you sell? #connect #SaaS
+'''
+
+[[post]]
+id = "connect-143"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Who's making a desktop app in 2027? Tell me what and why. #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-144"
+kind = "connect"
+platforms = ["x"]
+text = '''
+What's one app you wish existed? Maybe someone here is building it. #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-145"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Small account, big project? Tell me about it 👋 #connect #indiehackers
+'''
+
+[[post]]
+id = "connect-146"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Looking for people to swap feedback with:
+
+→ Landing pages
+→ Onboarding
+→ Pricing
+
+Share what you'd like eyes on 👋 #connect
+'''
+
+[[post]]
+id = "connect-147"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Who's building in health, fitness or food? What does your product do? #connect #startups
+'''
+
+[[post]]
+id = "connect-148"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Technical founders who hate sales, what are you selling? #connect #solofounder
+'''
+
+[[post]]
+id = "connect-149"
+kind = "connect"
+platforms = ["x"]
+text = '''
+AI tool makers, what's the one task your tool does best? #connect #AI
+'''
+
+[[post]]
+id = "connect-150"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Share your product and the one thing that makes it different. #connect #SaaS
+'''
+
+[[post]]
+id = "connect-151"
+kind = "connect"
+platforms = ["x"]
+text = '''
+This week I want to meet someone who:
+
+→ Just launched
+→ Is about to launch
+→ Is scared to launch
+
+Which one is you? 👋 #connect
+'''
+
+[[post]]
+id = "connect-152"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Anyone building a marketplace? How are you solving the empty room problem? #connect #startups
+'''
+
+[[post]]
+id = "connect-153"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Freelancers turning client work into a product, what are you making? #connect #indiehackers
+'''
+
+[[post]]
+id = "connect-154"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Who's been on the same product for more than a year? What keeps you going? #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-155"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Just started coding this year? Tell me your first project idea. #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-156"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Reply with one emoji for your stage:
+
+→ 💡 idea
+→ 🔨 building
+→ 🚀 launched
+→ 💰 earning
+
+And tell me what it is. #connect
+'''
+
+[[post]]
+id = "connect-157"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Data, analytics and dashboard builders, what do you help people see? #connect #SaaS
+'''
+
+[[post]]
+id = "connect-158"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Who's building something silly just because it's fun? I want to see it. #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-159"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Two-person teams, who does what? And what are you building? #connect #startups
+'''
+
+[[post]]
+id = "connect-160"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Website builders, theme makers, template sellers: show me your work. #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-161"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Good people to know:
+
+→ The one who just got a first sale
+→ The one fixing bugs at midnight
+→ The one starting again
+
+Who are you today? 👋 #connect
+'''
+
+[[post]]
+id = "connect-162"
+kind = "connect"
+platforms = ["x"]
+text = '''
+What's the best reply you've had from a user? And what's the product? #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-163"
+kind = "connect"
+platforms = ["x"]
+text = '''
+AI, but for a boring industry. Who's building that? #connect #AI
+'''
+
+[[post]]
+id = "connect-164"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Writers, podcasters and video makers who also build software, say hi 👋 #connect
+'''
+
+[[post]]
+id = "connect-165"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Who wants more eyes on their product this week? Put it here. #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-166"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Tell me about your product without saying:
+
+→ AI-powered
+→ All-in-one
+→ Revolutionary
+
+Go 👇 #connect
+'''
+
+[[post]]
+id = "connect-167"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Developers who moved into marketing, what surprised you? And what are you building? #connect #indiehackers
+'''
+
+[[post]]
+id = "connect-168"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Productivity app makers, what does yours do that a notebook doesn't? #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-169"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Quiet builders who never post, this is a good day to start. What are you making? 👋 #connect
+'''
+
+[[post]]
+id = "connect-170"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Who's building for other founders? Tell me how you help them. #connect #SaaS
+'''
+
+[[post]]
+id = "connect-171"
+kind = "connect"
+platforms = ["x"]
+text = '''
+January check so far:
+
+→ What did you plan?
+→ What did you ship?
+
+No judging, just builders 👋 #connect
+'''
+
+[[post]]
+id = "connect-172"
+kind = "connect"
+platforms = ["x"]
+text = '''
+What's your product's name, and where did the name come from? #connect #buildinpublic
+'''
+
+[[post]]
+id = "connect-173"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Anyone building hardware, or software for hardware? Tell me everything. #connect #startups
+'''
+
+[[post]]
+id = "connect-174"
+kind = "connect"
+platforms = ["x"]
+text = '''
+Ecommerce tool builders, which platform are you building for? #connect #ecommerce
+'''
+
+[[post]]
+id = "connect-175"
+kind = "connect"
+platforms = ["x"]
+text = '''
+If we talked for 10 minutes, what would you tell me about your product? #connect #buildinpublic
+'''
+
+[[post]]
+id = "reach-48"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Writing code is fast now. Deciding what not to build is still slow.
+'''
+
+[[post]]
+id = "reach-49"
+kind = "reach"
+platforms = ["x"]
+text = '''
+If people need a demo call to understand your product, fix the homepage first.
+'''
+
+[[post]]
+id = "reach-50"
+kind = "reach"
+platforms = ["x"]
+text = '''
+A product with 10 users who would miss it beats one with 1,000 who wouldn't.
+'''
+
+[[post]]
+id = "reach-51"
+kind = "reach"
+platforms = ["x"]
+text = '''
+"We have no competitors" usually means nobody has looked for it yet.
+'''
+
+[[post]]
+id = "reach-52"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Most founders quit marketing right before people start to recognize them.
+'''
+
+[[post]]
+id = "reach-53"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Your about page gets read by people who are close to buying. Write it like that.
+'''
+
+[[post]]
+id = "reach-54"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Talk about the problem more than the product. People share problems.
+'''
+
+[[post]]
+id = "reach-55"
+kind = "reach"
+platforms = ["x"]
+text = '''
+The hard part of a side project is month three.
+'''
+
+[[post]]
+id = "reach-56"
+kind = "reach"
+platforms = ["x"]
+text = '''
+If nobody complains about your price, it might be too low.
+'''
+
+[[post]]
+id = "reach-57"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Good onboarding is mostly removing steps.
+'''
+
+[[post]]
+id = "reach-58"
+kind = "reach"
+platforms = ["x"]
+text = '''
+A founder who talks to users every week doesn't need a roadmap meeting.
+'''
+
+[[post]]
+id = "reach-59"
+kind = "reach"
+platforms = ["x"]
+text = '''
+AI can write your landing page. It can't tell you who your customer is.
+'''
+
+[[post]]
+id = "reach-60"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Traffic doesn't fix a page people don't understand.
+'''
+
+[[post]]
+id = "reach-61"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Your users don't want a dashboard. They want the answer that's on it.
+'''
+
+[[post]]
+id = "reach-62"
+kind = "reach"
+platforms = ["x"]
+text = '''
+The feature you're proud of and the feature people pay for are rarely the same one.
+'''
+
+[[post]]
+id = "reach-63"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Every extra field in your signup form costs you someone.
+'''
+
+[[post]]
+id = "reach-64"
+kind = "reach"
+platforms = ["x"]
+text = '''
+You don't need a rebrand. You need more people to hear the name you have.
+'''
+
+[[post]]
+id = "reach-65"
+kind = "reach"
+platforms = ["x"]
+text = '''
+"Coming soon" pages don't get customers. Rough products do.
+'''
+
+[[post]]
+id = "reach-66"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Replying to 10 people beats posting 10 times.
+'''
+
+[[post]]
+id = "reach-67"
+kind = "reach"
+platforms = ["x"]
+text = '''
+SEO feels like nothing is happening until the month it does.
+'''
+
+[[post]]
+id = "reach-68"
+kind = "reach"
+platforms = ["x"]
+text = '''
+If your product needs a tutorial, try a better button first.
+'''
+
+[[post]]
+id = "reach-69"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Being small is an advantage. You can answer every email yourself.
+'''
+
+[[post]]
+id = "reach-70"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Nobody remembers your launch. They remember if it worked when they tried it.
+'''
+
+[[post]]
+id = "reach-71"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Copy your customers' words, not your competitors' design.
+'''
+
+[[post]]
+id = "reach-72"
+kind = "reach"
+platforms = ["x"]
+text = '''
+People ask AI assistants for recommendations now. Most small sites aren't ready for that.
+'''
+
+[[post]]
+id = "reach-73"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Done and live beats perfect and local.
+'''
+
+[[post]]
+id = "reach-74"
+kind = "reach"
+platforms = ["x"]
+text = '''
+What's harder for you: building it, naming it or selling it?
+'''
+
+[[post]]
+id = "reach-75"
+kind = "reach"
+platforms = ["x"]
+text = '''
+How many unfinished projects are on your laptop right now?
+'''
+
+[[post]]
+id = "reach-76"
+kind = "reach"
+platforms = ["x"]
+text = '''
+What's a tool you pay for every month without thinking twice?
+'''
+
+[[post]]
+id = "reach-77"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Dark mode or light mode while you code? There's a correct answer.
+'''
+
+[[post]]
+id = "reach-78"
+kind = "reach"
+platforms = ["x"]
+text = '''
+What took you longer last month: coding or deciding what to code?
+'''
+
+[[post]]
+id = "reach-79"
+kind = "reach"
+platforms = ["x"]
+text = '''
+What's the worst advice you've heard about launching a product?
+'''
+
+[[post]]
+id = "reach-80"
+kind = "reach"
+platforms = ["x"]
+text = '''
+One monitor, two, or just the laptop?
+'''
+
+[[post]]
+id = "reach-81"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Which would you rather have: 1,000 visitors a day or 10 paying customers?
+'''
+
+[[post]]
+id = "reach-82"
+kind = "reach"
+platforms = ["x"]
+text = '''
+What's the first thing you check in the morning: email, analytics or X?
+'''
+
+[[post]]
+id = "reach-83"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Free trial or free plan? Pick one and defend it.
+'''
+
+[[post]]
+id = "reach-84"
+kind = "reach"
+platforms = ["x"]
+text = '''
+What's a small website you visit that more people should know about?
+'''
+
+[[post]]
+id = "reach-85"
+kind = "reach"
+platforms = ["x"]
+text = '''
+What did you believe about startups before you tried one?
+'''
+
+[[post]]
+id = "reach-86"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Me: one quick refactor.
+The diff: 47 files changed.
+'''
+
+[[post]]
+id = "reach-87"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Nobody:
+Me at 1am: what if it also had an API
+'''
+
+[[post]]
+id = "reach-88"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Step 1: buy the domain.
+Step 2: design the logo.
+Step 3: start another project.
+'''
+
+[[post]]
+id = "reach-89"
+kind = "reach"
+platforms = ["x"]
+text = '''
+The bug disappears when you show it to someone. The bug knows.
+'''
+
+[[post]]
+id = "reach-90"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Three lines worth having on a homepage:
+
+→ What it is
+→ Who it's for
+→ What to do next
+
+Which one is missing from yours?
+'''
+
+[[post]]
+id = "reach-91"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Ask these before you add a feature:
+
+→ Who asked for it?
+→ How many of them?
+→ What do they do today without it?
+'''
+
+[[post]]
+id = "reach-92"
+kind = "reach"
+platforms = ["x"]
+text = '''
+Free ways to market a product this week:
+
+→ Answer questions where your users are
+→ Write one useful page
+→ Ask a happy user for a quote
+→ List it on a launch site
+'''

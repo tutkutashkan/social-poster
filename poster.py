@@ -433,6 +433,9 @@ def done_on(post_id, platform, state):
 
 def article_done(blog, url, state):
     post_id = article_id(blog, url)
+    # already on every platform: no need to download the article to see where it belongs
+    if all(done_on(post_id, p, state) for p in ARTICLE_PLATFORMS if configured(p)):
+        return True
     return all(done_on(post_id, p, state) for p in article_platforms(post_id, url, BLOGS[blog][0]))
 
 
